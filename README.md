@@ -1,5 +1,9 @@
 # ⚡ Rifky's Portfolio — Neo-Brutalist Web Platform
 
+**Situs: https://justrifkyy-github-io.vercel.app** | [Profil Rifky](https://justrifkyy-github-io.vercel.app/tentang) | [English](https://justrifkyy-github-io.vercel.app/en)
+
+Portofolio resmi **Muhammad Rifky Saputra Scania** (Rifky), full stack developer dari Makassar, Indonesia.
+
 > Portofolio personal dengan estetika **Neo-Brutalisme** yang radikal, tegas, dan berkarakter kuat. Dibangun menggunakan arsitektur modern **Next.js 16 (App Router)**, **React 19**, **TypeScript**, dan **Tailwind CSS v4** dengan output static export untuk deployment di GitHub Pages.
 
 ---
@@ -166,8 +170,16 @@ Cukup buka dan edit file [`data/portfolio-data.ts`](file:///D:/Ikyy's%20File/PRO
 - **Pengalaman (Timeline)**: Perbarui riwayat kerja dan pendidikan pada array `experience.items`.
 
 ### Mengganti Foto & Berkas Unduhan
-- Letakkan foto profil baru di `public/images/` (misalnya `hero-photo.png` dan `about-photo.png`).
-- Letakkan berkas CV atau portofolio PDF di `public/files/` (`CV_Muhammad_Rifky_Saputra_Scania_ID.pdf` dan versi `_EN.pdf`).
+- Letakkan foto profil baru di `public/images/` (format WebP), lalu sesuaikan `hero.photo` dan `about.photo` di `data/portfolio-data.ts`.
+- Letakkan berkas CV atau portofolio PDF di `public/files/` (`CV_..._ID.pdf`, `CV_..._EN.pdf`, `Portofolio_..._ID.pdf`, `Portfolio_..._EN.pdf`), lalu sesuaikan `downloads.items` di `data/portfolio-data.ts` jika nama berkas berubah.
+
+### SEO dan Visibilitas AI
+- **Profil dan tanya jawab**: `data/profile-data.ts` dipakai oleh halaman profil, metadata, data terstruktur, dan `llms.txt`.
+- **Alamat situs**: atur `NEXT_PUBLIC_SITE_URL` jika pindah domain. Canonical, sitemap, dan `llms.txt` ikut berubah.
+- **Tanggal pembaruan**: ubah `lastUpdated` di `lib/site.ts` setiap kali isi berubah.
+- **Verifikasi**: isi `GOOGLE_SITE_VERIFICATION` dan `BING_SITE_VERIFICATION` di environment variable Vercel.
+- **Gambar pratinjau**: `public/images/og/` berisi satu JPG 1200x630 per proyek dan bahasa, dengan nama `<id>-<bahasa>.jpg`.
+- **IndexNow**: setelah deploy, jalankan `npm run indexnow` untuk memberi tahu Bing dan mesin pencari lain.
 
 ---
 

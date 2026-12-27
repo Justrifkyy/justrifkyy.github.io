@@ -16,6 +16,8 @@ interface BrutalistButtonProps {
   target?: string;
   rel?: string;
   id?: string;
+  ariaExpanded?: boolean;
+  ariaControls?: string;
 }
 
 export const BrutalistButton: React.FC<BrutalistButtonProps> = ({
@@ -31,6 +33,8 @@ export const BrutalistButton: React.FC<BrutalistButtonProps> = ({
   target,
   rel,
   id,
+  ariaExpanded,
+  ariaControls,
 }) => {
   const baseStyles =
     "inline-flex items-center justify-center gap-2 font-mono font-bold uppercase transition-all duration-150 cursor-pointer select-none border-4 border-ink active:translate-x-1 active:translate-y-1 active:shadow-none";
@@ -82,6 +86,8 @@ export const BrutalistButton: React.FC<BrutalistButtonProps> = ({
     <button
       id={id}
       type={type}
+      aria-expanded={ariaExpanded}
+      aria-controls={ariaControls}
       onClick={onClick}
       className={combinedClasses}
       data-cursor="link"

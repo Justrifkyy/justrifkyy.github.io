@@ -2,11 +2,13 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, ExternalLink, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { BrutalistButton } from "../ui/BrutalistButton";
 import { TechIcon } from "../ui/TechIcon";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import { getProjectPath } from "@/lib/site";
 
 const GithubIcon: React.FC<{ className?: string }> = ({ className = "w-4 h-4" }) => (
   <svg
@@ -211,7 +213,9 @@ export const Projects: React.FC = () => {
                         </div>
 
                         <h3 className="font-display font-black uppercase text-2xl md:text-3xl text-ink leading-tight mb-4 group-hover:text-accent-pink transition-colors">
-                          {project.title}
+                          <Link href={getProjectPath(lang, project.id)} data-cursor="link">
+                            {project.title}
+                          </Link>
                         </h3>
 
                         <p className="font-body text-base text-ink/80 mb-6 leading-relaxed">

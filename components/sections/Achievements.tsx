@@ -103,7 +103,21 @@ const RecordList: React.FC<RecordListProps> = ({ label, items, headerClass, icon
     <ul className="divide-y-3 divide-ink">
       {items.map((item) => (
         <li key={item.title} className="p-5">
-          <p className="font-display font-bold text-base text-ink leading-snug mb-2">{item.title}</p>
+          <p className="font-display font-bold text-base text-ink leading-snug mb-2">
+            {item.url ? (
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-2 underline-offset-4 hover:bg-primary"
+                data-cursor="link"
+              >
+                {item.title}
+              </a>
+            ) : (
+              item.title
+            )}
+          </p>
           <p className="font-mono font-bold text-xs text-ink/80">{item.meta}</p>
           <p className="font-body text-sm text-ink/70 mt-1">{item.note}</p>
         </li>

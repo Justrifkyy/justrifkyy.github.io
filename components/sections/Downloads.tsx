@@ -1,22 +1,12 @@
 "use client";
 
 import React from "react";
-import { Download, FileText, Folder } from "lucide-react";
-import confetti from "canvas-confetti";
-import { BrutalistButton } from "../ui/BrutalistButton";
+import { FileText, Folder } from "lucide-react";
+import { DownloadMenu } from "../ui/DownloadMenu";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
 export const Downloads: React.FC = () => {
   const { t } = useLanguage();
-
-  const triggerConfetti = () => {
-    confetti({
-      particleCount: 80,
-      spread: 70,
-      origin: { y: 0.7 },
-      colors: ["#FFE14D", "#FF5DA2", "#4D7CFF", "#0A0A0A"],
-    });
-  };
 
   return (
     <section id="downloads" className="relative py-20 md:py-28 bg-paper border-b-4 border-ink">
@@ -63,19 +53,15 @@ export const Downloads: React.FC = () => {
                   </p>
                 </div>
 
-                {/* Download Button with confetti */}
+                {/* Download button that opens the language choice */}
                 <div>
-                  <BrutalistButton
-                    href={item.file}
-                    download
-                    onClick={triggerConfetti}
+                  <DownloadMenu
+                    label={item.button}
+                    prompt={t.downloads.prompt}
+                    documents={[item]}
                     variant="dark"
-                    size="md"
-                    className="w-full"
-                    icon={<Download className="w-5 h-5 stroke-[3]" />}
-                  >
-                    {item.button}
-                  </BrutalistButton>
+                    fullWidth
+                  />
                 </div>
               </div>
             );

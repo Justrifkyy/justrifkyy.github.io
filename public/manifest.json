@@ -1,7 +1,7 @@
 {
-  "name": "Muhammad Rifky Saputra Scania — Portfolio",
-  "short_name": "Rifky Scania",
-  "description": "Portofolio Software Engineer Muhammad Rifky Saputra Scania — Web, Mobile Android & Multi-Platform.",
+  "name": "Muhammad Rifky Saputra Scania",
+  "short_name": "Rifky",
+  "description": "Portofolio Rifky (Muhammad Rifky Saputra Scania), full stack developer dari Makassar.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FFFDF5",
@@ -11,6 +11,11 @@
       "src": "/logo-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
   ]
 }

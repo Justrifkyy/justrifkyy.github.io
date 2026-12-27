@@ -4,10 +4,12 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Quote, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import { BrutalistButton } from "@/components/ui/BrutalistButton";
+import { getPath } from "@/lib/site";
 import { TechIconsFor } from "@/components/ui/TechIcon";
 
 export const About: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [repoCount, setRepoCount] = useState<number | null>(null);
 
   useEffect(() => {
@@ -119,6 +121,15 @@ export const About: React.FC = () => {
               ))}
             </div>
 
+            <BrutalistButton
+              href={getPath(lang, "profile")}
+              variant="outline"
+              size="sm"
+              icon={<ArrowUpRight className="w-4 h-4 stroke-[3]" />}
+            >
+              {lang === "id" ? "Profil lengkap" : "Full profile"}
+            </BrutalistButton>
+
             {/* 3 Stats Boxes (Clickable to GitHub) */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
               {t.about.stats.map((stat, idx) => (
@@ -151,7 +162,7 @@ interface StatCardProps {
 }
 
 const StatCard: React.FC<StatCardProps> = ({ value, suffix, label, color, href }) => {
-  const [displayValue, setDisplayValue] = useState(0);
+  const [displayValue, setDisplayValue] = useState(value);
   const cardRef = useRef<HTMLAnchorElement>(null);
   const animatedRef = useRef(false);
   const isExternal = !href || href.startsWith("http");

@@ -59,6 +59,12 @@ export interface RecordItem {
   title: string;
   meta: string;
   note: string;
+  url?: string;
+}
+
+export interface DownloadDocument {
+  name: string;
+  files: { lang: "id" | "en"; label: string; href: string }[];
 }
 
 export interface PortfolioData {
@@ -73,7 +79,7 @@ export interface PortfolioData {
   navbar: {
     logo: string;
     links: { label: string; href: string }[];
-    ctaButton: { text: string; href: string };
+    downloadLabel: string;
   };
   hero: {
     headingLines: string[];
@@ -164,14 +170,14 @@ export interface PortfolioData {
   };
   downloads: {
     heading: { label: string; text: string };
-    items: {
+    prompt: string;
+    items: (DownloadDocument & {
       title: string;
       description: string;
-      file: string;
       icon: "file-text" | "folder";
       color: "primary" | "accentPink";
       button: string;
-    }[];
+    })[];
     note: string;
   };
   contact: {
@@ -234,10 +240,7 @@ export const portfolioDataId: PortfolioData = {
       { label: "Prestasi", href: "#achievements" },
       { label: "Kontak", href: "#contact" },
     ],
-    ctaButton: {
-      text: "DOWNLOAD CV",
-      href: "/files/CV_Muhammad_Rifky_Saputra_Scania_ID.pdf",
-    },
+    downloadLabel: "DOWNLOAD",
   },
 
   hero: {
@@ -262,7 +265,7 @@ export const portfolioDataId: PortfolioData = {
       { text: "HUBUNGI SAYA", href: "#contact", variant: "outline" },
     ],
     photo: {
-      src: "/images/hero-photo.png",
+      src: "/images/muhammad-rifky-saputra-scania.webp",
       alt: "Foto Muhammad Rifky Saputra Scania",
       label: "FIG. 01 — RIFKY",
       circularText: "• DESAIN • KODE • KARYA • INOVASI ",
@@ -293,7 +296,7 @@ export const portfolioDataId: PortfolioData = {
   about: {
     heading: { label: "01 / TENTANG SAYA", text: "KODE & PERSPEKTIF." },
     photo: {
-      src: "/images/about-photo.png",
+      src: "/images/muhammad-rifky-saputra-scania-developer.webp",
       alt: "Muhammad Rifky sedang bekerja di laptop",
       quoteText: 'I hate when people said "It works on my machine"',
     },
@@ -792,7 +795,8 @@ export const portfolioDataId: PortfolioData = {
       {
         title: "Event-Driven Architecture for Real-Time Notification Systems in Student Environments: A Performance and Scalability Study Using the WhatsApp API",
         meta: "MATICS (Sinta 3), 18(1), 59–70, 2026",
-        note: "Belluano, P. L. L., Majid, A., Fuad, M. N., & Scania, M. R. S."
+        note: "Belluano, P. L. L., Majid, A., Fuad, M. N., & Scania, M. R. S.",
+        url: "https://doi.org/10.18860/mat.v18i1.37878"
       },
       {
         title: "Stacking Ensemble of Gradient Boosting and Deep Tabular Networks with SHAP-Based Explainability for Static Malware Detection on EMBER 2018",
@@ -891,24 +895,33 @@ export const portfolioDataId: PortfolioData = {
   downloads: {
     heading: {
       label: "07 / BAWA PULANG",
-      text: "UNDUH CV"
+      text: "UNDUH CV & PORTOFOLIO"
     },
+    prompt: "Pilih bahasa:",
     items: [
       {
-        title: "CV BAHASA INDONESIA",
-        description: "Versi lengkap dalam bahasa Indonesia, siap dibaca sistem ATS.",
-        file: "/files/CV_Muhammad_Rifky_Saputra_Scania_ID.pdf",
+        name: "CV",
+        title: "CV",
+        description: "Ringkasan pendidikan, pengalaman, dan keahlian saya, siap dibaca sistem ATS.",
+        files: [
+          { lang: "id", label: "Indonesia", href: "/files/CV_Muhammad_Rifky_Saputra_Scania_ID.pdf" },
+          { lang: "en", label: "Inggris", href: "/files/CV_Muhammad_Rifky_Saputra_Scania_EN.pdf" }
+        ],
         icon: "file-text",
         color: "primary",
-        button: "DOWNLOAD CV (ID)"
+        button: "DOWNLOAD CV"
       },
       {
-        title: "CV BAHASA INGGRIS",
-        description: "Versi bahasa Inggris untuk lamaran internasional, siap dibaca sistem ATS.",
-        file: "/files/CV_Muhammad_Rifky_Saputra_Scania_EN.pdf",
-        icon: "file-text",
+        name: "Portofolio",
+        title: "PORTOFOLIO",
+        description: "Proyek, riset, dan penghargaan saya lengkap dengan gambar. PDF sekitar 6,6 MB.",
+        files: [
+          { lang: "id", label: "Indonesia", href: "/files/Portofolio_Muhammad_Rifky_Saputra_Scania_ID.pdf" },
+          { lang: "en", label: "Inggris", href: "/files/Portfolio_Muhammad_Rifky_Saputra_Scania_EN.pdf" }
+        ],
+        icon: "folder",
         color: "accentPink",
-        button: "DOWNLOAD CV (EN)"
+        button: "DOWNLOAD PORTOFOLIO"
       }
     ],
     note: "Butuh informasi lain? Hubungi saya lewat email di bawah."
@@ -979,10 +992,7 @@ export const portfolioDataEn: PortfolioData = {
       { label: "Achievements", href: "#achievements" },
       { label: "Contact", href: "#contact" },
     ],
-    ctaButton: {
-      text: "DOWNLOAD CV",
-      href: "/files/CV_Muhammad_Rifky_Saputra_Scania_EN.pdf",
-    },
+    downloadLabel: "DOWNLOAD",
   },
 
   hero: {
@@ -1007,7 +1017,7 @@ export const portfolioDataEn: PortfolioData = {
       { text: "GET IN TOUCH", href: "#contact", variant: "outline" },
     ],
     photo: {
-      src: "/images/hero-photo.png",
+      src: "/images/muhammad-rifky-saputra-scania.webp",
       alt: "Muhammad Rifky Saputra Scania Photo",
       label: "FIG. 01 — RIFKY",
       circularText: "• DESIGN • CODE • CRAFT • INNOVATE ",
@@ -1038,7 +1048,7 @@ export const portfolioDataEn: PortfolioData = {
   about: {
     heading: { label: "01 / ABOUT ME", text: "CODE & PERSPECTIVES." },
     photo: {
-      src: "/images/about-photo.png",
+      src: "/images/muhammad-rifky-saputra-scania-developer.webp",
       alt: "Muhammad Rifky coding on a laptop",
       quoteText: 'I hate when people said "It works on my machine"',
     },
@@ -1537,7 +1547,8 @@ export const portfolioDataEn: PortfolioData = {
       {
         title: "Event-Driven Architecture for Real-Time Notification Systems in Student Environments: A Performance and Scalability Study Using the WhatsApp API",
         meta: "MATICS (Sinta 3), 18(1), 59–70, 2026",
-        note: "Belluano, P. L. L., Majid, A., Fuad, M. N., & Scania, M. R. S."
+        note: "Belluano, P. L. L., Majid, A., Fuad, M. N., & Scania, M. R. S.",
+        url: "https://doi.org/10.18860/mat.v18i1.37878"
       },
       {
         title: "Stacking Ensemble of Gradient Boosting and Deep Tabular Networks with SHAP-Based Explainability for Static Malware Detection on EMBER 2018",
@@ -1636,24 +1647,33 @@ export const portfolioDataEn: PortfolioData = {
   downloads: {
     heading: {
       label: "07 / TAKEAWAY",
-      text: "DOWNLOAD CV"
+      text: "DOWNLOAD CV & PORTFOLIO"
     },
+    prompt: "Choose a language:",
     items: [
       {
-        title: "CV IN ENGLISH",
-        description: "English version for international applications, ready for ATS screening.",
-        file: "/files/CV_Muhammad_Rifky_Saputra_Scania_EN.pdf",
+        name: "CV",
+        title: "CV",
+        description: "A summary of my education, experience, and skills, ready for ATS screening.",
+        files: [
+          { lang: "id", label: "Indonesian", href: "/files/CV_Muhammad_Rifky_Saputra_Scania_ID.pdf" },
+          { lang: "en", label: "English", href: "/files/CV_Muhammad_Rifky_Saputra_Scania_EN.pdf" }
+        ],
         icon: "file-text",
         color: "primary",
-        button: "DOWNLOAD CV (EN)"
+        button: "DOWNLOAD CV"
       },
       {
-        title: "CV IN INDONESIAN",
-        description: "Full version in Indonesian, ready for ATS screening.",
-        file: "/files/CV_Muhammad_Rifky_Saputra_Scania_ID.pdf",
-        icon: "file-text",
+        name: "Portfolio",
+        title: "PORTFOLIO",
+        description: "My projects, research, and awards with visuals. PDF, about 6.6 MB.",
+        files: [
+          { lang: "id", label: "Indonesian", href: "/files/Portofolio_Muhammad_Rifky_Saputra_Scania_ID.pdf" },
+          { lang: "en", label: "English", href: "/files/Portfolio_Muhammad_Rifky_Saputra_Scania_EN.pdf" }
+        ],
+        icon: "folder",
         color: "accentPink",
-        button: "DOWNLOAD CV (ID)"
+        button: "DOWNLOAD PORTFOLIO"
       }
     ],
     note: "Need anything else? Reach me by email below."

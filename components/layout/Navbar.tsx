@@ -1,15 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { Download, Menu, X, Globe } from "lucide-react";
-import { BrutalistButton } from "../ui/BrutalistButton";
+import { Menu, X, Globe } from "lucide-react";
+import { DownloadMenu } from "../ui/DownloadMenu";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import { getPath } from "@/lib/site";
 import { BrandLogo } from "../ui/BrandLogo";
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { lang, setLang, t } = useLanguage();
+  const { lang, languagePaths, t } = useLanguage();
+  const homePath = getPath(lang, "home");
 
   return (
     <header className="sticky top-0 z-50 w-full h-[72px] bg-paper border-b-4 border-ink flex items-center">
@@ -18,11 +19,11 @@ export const Navbar: React.FC = () => {
         <BrandLogo size="md" />
 
         {/* Center: Desktop Nav Links */}
-        <nav className="hidden md:flex items-center gap-7">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
           {t.navbar.links.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={`${homePath}${link.href}`}
               className="font-mono font-bold text-sm uppercase tracking-wider text-ink py-1 relative group transition-colors duration-150"
               data-cursor="link"
             >
@@ -37,9 +38,10 @@ export const Navbar: React.FC = () => {
           
           {/* Brutalist Language Switcher (Desktop & Tablet) */}
           <div className="flex items-center border-3 border-ink bg-paper shadow-brutal-sm p-0.5 select-none font-mono text-xs font-black">
-            <button
-              type="button"
-              onClick={() => setLang("id")}
+            <a
+              href={languagePaths.id}
+              hrefLang="id"
+              aria-current={lang === "id" ? "true" : undefined}
               className={`px-2 py-1 transition-all ${
                 lang === "id"
                   ? "bg-primary text-ink shadow-[2px_2px_0_#0A0A0A] border-2 border-ink -translate-y-0.5"
@@ -50,11 +52,12 @@ export const Navbar: React.FC = () => {
               data-cursor="link"
             >
               ID
-            </button>
+            </a>
             <span className="text-ink/40 px-0.5 font-bold">/</span>
-            <button
-              type="button"
-              onClick={() => setLang("en")}
+            <a
+              href={languagePaths.en}
+              hrefLang="en"
+              aria-current={lang === "en" ? "true" : undefined}
               className={`px-2 py-1 transition-all ${
                 lang === "en"
                   ? "bg-primary text-ink shadow-[2px_2px_0_#0A0A0A] border-2 border-ink -translate-y-0.5"
@@ -65,27 +68,24 @@ export const Navbar: React.FC = () => {
               data-cursor="link"
             >
               EN
-            </button>
+            </a>
           </div>
 
           {/* Desktop CTA */}
           <div className="hidden sm:block">
-            <BrutalistButton
-              href={t.navbar.ctaButton.href}
-              download
-              variant="primary"
+            <DownloadMenu
+              label={t.navbar.downloadLabel}
+              prompt={t.downloads.prompt}
+              documents={t.downloads.items}
               size="sm"
-              icon={<Download className="w-4 h-4 stroke-[3]" />}
-            >
-              {t.navbar.ctaButton.text}
-            </BrutalistButton>
+            />
           </div>
 
           {/* Mobile Menu Trigger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Buka Menu Navigasi"
-            className="md:hidden flex items-center justify-center p-2.5 bg-primary border-3 border-ink shadow-brutal-sm active:translate-x-0.5 active:translate-y-0.5"
+            className="lg:hidden flex items-center justify-center p-2.5 bg-primary border-3 border-ink shadow-brutal-sm active:translate-x-0.5 active:translate-y-0.5"
             data-cursor="link"
           >
             {mobileMenuOpen ? (
@@ -110,9 +110,10 @@ export const Navbar: React.FC = () => {
                 {lang === "id" ? "PILIH BAHASA:" : "CHOOSE LANGUAGE:"}
               </span>
               <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setLang("id")}
+                <a
+                  href={languagePaths.id}
+                  hrefLang="id"
+              aria-current={lang === "id" ? "true" : undefined}
                   className={`px-3 py-1 font-mono font-black text-xs border-2 border-ink ${
                     lang === "id"
                       ? "bg-primary text-ink shadow-[2px_2px_0_#0A0A0A] -translate-y-0.5"
@@ -120,10 +121,11 @@ export const Navbar: React.FC = () => {
                   }`}
                 >
                   INDONESIA (ID)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLang("en")}
+                </a>
+                <a
+                  href={languagePaths.en}
+                  hrefLang="en"
+              aria-current={lang === "en" ? "true" : undefined}
                   className={`px-3 py-1 font-mono font-black text-xs border-2 border-ink ${
                     lang === "en"
                       ? "bg-primary text-ink shadow-[2px_2px_0_#0A0A0A] -translate-y-0.5"
@@ -131,7 +133,7 @@ export const Navbar: React.FC = () => {
                   }`}
                 >
                   ENGLISH (EN)
-                </button>
+                </a>
               </div>
             </div>
 
@@ -140,7 +142,7 @@ export const Navbar: React.FC = () => {
               {t.navbar.links.map((link, index) => (
                 <a
                   key={link.href}
-                  href={link.href}
+                  href={`${homePath}${link.href}`}
                   onClick={() => setMobileMenuOpen(false)}
                   className="font-display font-black text-3xl sm:text-4xl uppercase text-ink hover:text-accent-pink transition-colors duration-150 flex items-center justify-between border-b-3 border-ink pb-2.5"
                 >
@@ -154,16 +156,15 @@ export const Navbar: React.FC = () => {
           </div>
 
           <div className="relative z-10 pt-6 pb-10 flex flex-col gap-4">
-            <BrutalistButton
-              href={t.navbar.ctaButton.href}
-              download
-              variant="primary"
+            <DownloadMenu
+              label={t.navbar.downloadLabel}
+              prompt={t.downloads.prompt}
+              documents={t.downloads.items}
               size="lg"
-              className="w-full text-center"
-              icon={<Download className="w-5 h-5 stroke-[3]" />}
-            >
-              {t.navbar.ctaButton.text}
-            </BrutalistButton>
+              fullWidth
+              inline
+              onSelect={() => setMobileMenuOpen(false)}
+            />
             <p className="font-mono text-xs text-center text-ink/70">
               © {t.meta.owner} • {lang === "id" ? "Portofolio Neo-Brutalisme" : "Neo-Brutalist Portfolio"}
             </p>

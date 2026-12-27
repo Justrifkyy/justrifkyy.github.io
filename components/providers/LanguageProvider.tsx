@@ -1,59 +1,37 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState, useMemo } from "react";
-import { PortfolioData, portfolioDataId, portfolioDataEn, getPortfolioData } from "@/data/portfolio-data";
+import React, { createContext, useContext, useMemo } from "react";
+import { usePathname } from "next/navigation";
+import { PortfolioData, portfolioDataId, getPortfolioData } from "@/data/portfolio-data";
+import { getLanguagePaths, type Language } from "@/lib/site";
 
-export type Language = "id" | "en";
+export type { Language };
 
 interface LanguageContextType {
   lang: Language;
-  setLang: (lang: Language) => void;
-  toggleLang: () => void;
+  /** URL of the current page in each language. */
+  languagePaths: Record<Language, string>;
   t: PortfolioData;
 }
 
 const LanguageContext = createContext<LanguageContextType>({
   lang: "id",
-  setLang: () => {},
-  toggleLang: () => {},
+  languagePaths: { id: "/", en: "/en" },
   t: portfolioDataId,
 });
 
-export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [lang, setLangState] = useState<Language>("id");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    const saved = localStorage.getItem("portfolio_lang");
-    if (saved === "id" || saved === "en") {
-      setLangState(saved);
-      document.documentElement.lang = saved;
-    }
-  }, []);
-
-  const setLang = (newLang: Language) => {
-    setLangState(newLang);
-    try {
-      localStorage.setItem("portfolio_lang", newLang);
-      document.documentElement.lang = newLang;
-    } catch {
-      // localStorage may fail in restricted/private contexts
-    }
-  };
-
-  const toggleLang = () => {
-    const nextLang = lang === "id" ? "en" : "id";
-    setLang(nextLang);
-  };
-
-  const t = useMemo(() => getPortfolioData(lang), [lang]);
-
-  return (
-    <LanguageContext.Provider value={{ lang, setLang, toggleLang, t }}>
-      {children}
-    </LanguageContext.Provider>
+/** The language is fixed by the URL, so every version can be indexed on its own. */
+export const LanguageProvider: React.FC<{ lang: Language; children: React.ReactNode }> = ({
+  lang,
+  children,
+}) => {
+  const pathname = usePathname();
+  const value = useMemo(
+    () => ({ lang, languagePaths: getLanguagePaths(pathname ?? "/"), t: getPortfolioData(lang) }),
+    [lang, pathname]
   );
+
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 };
 
 export const useLanguage = () => useContext(LanguageContext);

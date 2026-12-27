@@ -2,6 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
+import { useLanguage } from "@/components/providers/LanguageProvider";
+import { getPath } from "@/lib/site";
 
 interface BrandLogoProps {
   size?: "sm" | "md" | "lg";
@@ -16,6 +18,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   withTag = true,
   className = "",
 }) => {
+  const { lang } = useLanguage();
+
   const iconSizes = {
     sm: "w-8 h-8",
     md: "w-10 h-10",
@@ -30,10 +34,10 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
   return (
     <Link
-      href="/"
+      href={getPath(lang, "home")}
       className={`group inline-flex items-center gap-3 select-none ${className}`}
       data-cursor="link"
-      aria-label="Kembali ke Beranda"
+      aria-label={lang === "id" ? "Rifky, kembali ke beranda" : "Rifky, back to home"}
     >
       {/* Neo-Brutalist Logomark Badge */}
       <div className={`relative ${iconSizes[size]} shrink-0 transition-transform duration-200 group-hover:-rotate-3 group-hover:scale-105`}>
