@@ -121,6 +121,7 @@ export const Contact: React.FC = () => {
           setSubmitted(true);
           reset();
           triggerConfetti();
+          setIsSubmitting(false);
           return;
         }
       }
@@ -129,10 +130,9 @@ export const Contact: React.FC = () => {
     }
 
     // Strategy 3: Zero-config fallback on static host (Opens pre-filled email client)
+    // The message is not sent until the visitor sends the draft, so keep the form and say so.
     handleOpenMailtoDraft();
-    setSubmitted(true);
-    reset();
-    triggerConfetti();
+    setErrorMessage(t.contact.form.draftNotice);
     setIsSubmitting(false);
   };
 

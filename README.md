@@ -91,7 +91,8 @@ justrifkyy.github.io/
 │   │   ├── Projects.tsx        # Kartu proyek bergantian & modal studi kasus
 │   │   ├── Skills.tsx          # Kotak kategori skill & chip interaktif
 │   │   ├── Experience.tsx      # Timeline vertikal pengalaman & pendidikan
-│   │   ├── Downloads.tsx       # Kartu unduh CV ATS & Portofolio PDF
+│   │   ├── Achievements.tsx    # Penghargaan, publikasi & hak cipta
+│   │   ├── Downloads.tsx       # Kartu unduh CV versi ID dan EN
 │   │   └── Contact.tsx         # Formulir kontak & salin email
 │   └── ui/
 │       ├── BrandLogo.tsx       # Logo kustom monogram "R" & wordmark
@@ -103,7 +104,7 @@ justrifkyy.github.io/
 ├── data/
 │   └── portfolio-data.ts       # Single source of truth untuk seluruh konten portofolio
 ├── public/
-│   ├── files/                  # Berkas dokumen unduhan (CV, portofolio PDF)
+│   ├── files/                  # Berkas dokumen unduhan (CV versi ID dan EN)
 │   ├── images/                 # Aset gambar proyek & foto profil
 │   ├── logo.svg                # Brand lockup horizontal
 │   └── logo-icon.svg           # Simbol ikon vektor
@@ -166,7 +167,7 @@ Cukup buka dan edit file [`data/portfolio-data.ts`](file:///D:/Ikyy's%20File/PRO
 
 ### Mengganti Foto & Berkas Unduhan
 - Letakkan foto profil baru di `public/images/` (misalnya `hero-photo.png` dan `about-photo.png`).
-- Letakkan berkas CV atau portofolio PDF di `public/files/` (misalnya `cv-rifky.pdf`).
+- Letakkan berkas CV atau portofolio PDF di `public/files/` (`CV_Muhammad_Rifky_Saputra_Scania_ID.pdf` dan versi `_EN.pdf`).
 
 ---
 

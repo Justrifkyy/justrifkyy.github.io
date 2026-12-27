@@ -178,8 +178,8 @@ const jsonLd = {
         },
         {
           "@type": "Organization",
-          name: "Manga Travel",
-          roleName: "Backend Developer (KKP)",
+          name: "UKM PERISAI UMI",
+          roleName: "Head of Research and Technology Department",
         },
       ],
       sameAs: [

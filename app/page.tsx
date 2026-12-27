@@ -7,6 +7,7 @@ import { About } from "@/components/sections/About";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { Experience } from "@/components/sections/Experience";
+import { Achievements } from "@/components/sections/Achievements";
 import { Certificates } from "@/components/sections/Certificates";
 import { Downloads } from "@/components/sections/Downloads";
 import { Contact } from "@/components/sections/Contact";
@@ -55,6 +56,9 @@ export default function Home() {
 
         {/* 8. Experience & Education (Vertical Line Timeline) */}
         <Experience />
+
+        {/* Awards, publications & copyrights */}
+        <Achievements />
 
         {/* 9. Certificates & Credentials (Compact Neo-Brutalist Grid) */}
         <Certificates />

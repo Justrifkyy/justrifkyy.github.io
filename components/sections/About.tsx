@@ -154,6 +154,7 @@ const StatCard: React.FC<StatCardProps> = ({ value, suffix, label, color, href }
   const [displayValue, setDisplayValue] = useState(0);
   const cardRef = useRef<HTMLAnchorElement>(null);
   const animatedRef = useRef(false);
+  const isExternal = !href || href.startsWith("http");
 
   const bgStyles = {
     primary: "bg-primary text-ink",
@@ -196,14 +197,13 @@ const StatCard: React.FC<StatCardProps> = ({ value, suffix, label, color, href }
     <a
       ref={cardRef}
       href={href || "https://github.com/Justrifkyy"}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
       className={`group relative border-4 border-ink shadow-brutal-sm p-5 flex flex-col justify-center ${bgStyles[color]} transition-all duration-150 hover:-translate-y-1 hover:shadow-brutal-md block cursor-pointer select-none`}
-      title="Buka profil GitHub @Justrifkyy ↗"
     >
       {/* Top right pill badge */}
       <div className="absolute top-2.5 right-2.5 flex items-center gap-1 font-mono text-[10px] font-black uppercase tracking-wider bg-ink text-paper px-1.5 py-0.5 border border-ink opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all">
-        <span>GITHUB</span>
+        <span>{isExternal ? "GITHUB" : "DETAIL"}</span>
         <ArrowUpRight className="w-3 h-3 stroke-[3]" />
       </div>
 

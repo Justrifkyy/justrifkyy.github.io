@@ -4,18 +4,18 @@ export interface ProjectItem {
   title: string;
   description: string;
   thumbnail: string;
-  status: "LIVE" | "OPEN SOURCE" | "WIP";
+  status: "LIVE" | "WIP" | "PUBLIC REPO";
   tags: string[];
   rotation: string;
-  category: "web" | "mobile" | "multiplatform";
+  category: "web" | "mobile" | "expert";
   caseStudy: {
     masalah: string;
     peran: string;
     proses: string;
     tools: string;
     hasil: string;
-    liveUrl: string;
-    repoUrl: string;
+    liveUrl?: string;
+    repoUrl?: string;
   };
 }
 
@@ -39,11 +39,26 @@ export interface CertificateItem {
   title: string;
   issuer: string;
   year: string;
-  category: "Web" | "Mobile" | "Cloud" | "Software Eng" | "Architecture";
+  category: string;
   credentialId: string;
-  credentialUrl: string;
+  credentialUrl?: string;
   badgeColor: "primary" | "accentPink" | "accentBlue";
   image: string;
+}
+
+export interface AwardItem {
+  id: string;
+  title: string;
+  event: string;
+  detail: string;
+  year: string;
+  image: string;
+}
+
+export interface RecordItem {
+  title: string;
+  meta: string;
+  note: string;
 }
 
 export interface PortfolioData {
@@ -93,7 +108,7 @@ export interface PortfolioData {
     categoryLabels: {
       web: string;
       mobile: string;
-      multiplatform: string;
+      expert: string;
     };
     prevButton: string;
     nextButton: string;
@@ -129,6 +144,16 @@ export interface PortfolioData {
     statusSummary?: string;
     statusTags?: string[];
     items: TimelineItem[];
+  };
+  achievements: {
+    heading: { label: string; text: string };
+    description: string;
+    viewButton: string;
+    awards: AwardItem[];
+    publicationsLabel: string;
+    publications: RecordItem[];
+    copyrightsLabel: string;
+    copyrights: RecordItem[];
   };
   certificates: {
     heading: { label: string; text: string };
@@ -171,6 +196,7 @@ export interface PortfolioData {
       successTitle: string;
       successMessage: string;
       resetButton: string;
+      draftNotice: string;
       mailtoFallback: string;
     };
     directLabel: string;
@@ -205,12 +231,12 @@ export const portfolioDataId: PortfolioData = {
       { label: "Tentang", href: "#about" },
       { label: "Skill", href: "#skills" },
       { label: "Pengalaman", href: "#experience" },
-      { label: "Sertifikat", href: "#certificates" },
+      { label: "Prestasi", href: "#achievements" },
       { label: "Kontak", href: "#contact" },
     ],
     ctaButton: {
       text: "DOWNLOAD CV",
-      href: "/files/cv-rifky.pdf",
+      href: "/files/CV_Muhammad_Rifky_Saputra_Scania_ID.pdf",
     },
   },
 
@@ -277,8 +303,8 @@ export const portfolioDataId: PortfolioData = {
       "MULTI-PLATFORM",
     ],
     paragraphs: [
-      "Halo! Saya Muhammad Rifky Saputra Scania, mahasiswa Teknik Informatika di Universitas Muslim Indonesia (semester 7) yang berfokus pada bidang Software Engineering. Saya aktif mengembangkan aplikasi Web, Mobile (Android), dan sistem Multi-Platform.",
-      "Selain rekayasa perangkat lunak, saya juga memiliki ketertarikan mendalam di bidang Data Science, Machine Learning (ML), dan Deep Learning (DL). Saya senang mengeksplorasi analisis data, melatih model cerdas, serta mengintegrasikan kapabilitas AI ke dalam solusi perangkat lunak yang fungsional.",
+      "Halo! Saya Muhammad Rifky Saputra Scania, mahasiswa Teknik Informatika semester 7 di Universitas Muslim Indonesia dengan IPK 4,00. Saya membangun aplikasi web dan mobile dengan Next.js, TypeScript, Laravel, dan Flutter.",
+      "Saya pernah magang sebagai backend developer dan kini memimpin Departemen Riset dan Teknologi UKM PERISAI UMI. Di luar pengembangan aplikasi, saya mendalami machine learning dan deep learning, termasuk riset deteksi malware untuk tugas akhir saya."
     ],
     stats: [
       {
@@ -286,22 +312,22 @@ export const portfolioDataId: PortfolioData = {
         suffix: "+",
         label: "Repositori GitHub",
         color: "primary",
-        href: "https://github.com/Justrifkyy?tab=repositories",
+        href: "https://github.com/Justrifkyy?tab=repositories"
       },
       {
-        value: 5,
-        suffix: "+",
-        label: "Bahasa & Ekosistem",
+        value: 4,
+        suffix: ",00",
+        label: "IPK Kuliah",
         color: "accentPink",
-        href: "https://github.com/Justrifkyy",
+        href: "#experience"
       },
       {
-        value: 3,
-        suffix: "+ Thn",
-        label: "Eksplorasi Kode Aktif",
+        value: 2,
+        suffix: "",
+        label: "Publikasi Ilmiah",
         color: "accentBlue",
-        href: "https://github.com/Justrifkyy",
-      },
+        href: "#achievements"
+      }
     ],
   },
 
@@ -311,8 +337,8 @@ export const portfolioDataId: PortfolioData = {
     totalLabel: "TOTAL PROYEK",
     categoryLabels: {
       web: "01 / WEB DEVELOPMENT",
-      mobile: "02 / MOBILE (ANDROID)",
-      multiplatform: "03 / MULTI-PLATFORM",
+      mobile: "02 / MOBILE & MULTI-PLATFORM",
+      expert: "03 / SISTEM PAKAR"
     },
     prevButton: "SEBELUMNYA",
     nextButton: "SELANJUTNYA",
@@ -331,197 +357,215 @@ export const portfolioDataId: PortfolioData = {
       close: "TUTUP STUDI KASUS",
     },
     items: [
-      // ==========================================
-      // BAGIAN 1: WEB DEVELOPMENT (3 DISPLAY)
-      // ==========================================
       {
-        id: "information-perisai-system",
+        id: "perisai-umi",
         number: "01",
-        title: "InformationPerisai-System — UKM PERISAI UMI",
-        description: "Platform digital terpadu Pusat Pengembangan Riset Mahasiswa Universitas Muslim Indonesia. Menggabungkan portal publik Dark Luxury & Scientific Prestige dengan CMS internal berkeamanan tinggi.",
-        thumbnail: "/images/project-perisai.png",
+        title: "Sistem Informasi UKM PERISAI UMI",
+        description: "Platform digital Pusat Pengembangan Riset Mahasiswa UMI: portal publik untuk profil, kegiatan, dan kompetisi, plus CMS internal untuk pengurus.",
+        thumbnail: "/images/projects/perisai.webp",
         status: "LIVE",
         category: "web",
-        tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Prisma ORM", "Turso / LibSQL"],
+        tags: [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS",
+          "Prisma",
+          "Turso"
+        ],
         rotation: "-1.2deg",
         caseStudy: {
-          masalah: "Kebutuhan migrasi dari sistem legacy PHP/Laravel ke arsitektur web modern yang reaktif dan cepat, kebutuhan CMS mandiri bagi fungsionaris yang berganti tiap periode tanpa menyentuh kode sumber, serta shared database bersama sistem PSDM dengan zero-destruction policy.",
-          peran: "Fullstack Web Developer / Software Engineer — merancang arsitektur portal publik, sistem otorisasi RBAC terpusat, CMS fungsionaris, dan integrasi basis data dual-driver.",
-          proses: "Memisahkan rute public dengan SSR/ISR dan admin panel terproteksi, merancang skema 21 tabel relasional dengan Schema Guard untuk dual-driver (SQLite lokal & Turso LibSQL Cloud), sistem izin terpusat fungsi can(), serta kalkulasi status deadline kompetisi riset zona WITA.",
-          tools: "Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Prisma ORM, SQLite / Turso (LibSQL), Zod",
-          hasil: "Peningkatan performa tinggi & SEO (SSR/ISR), dashboard CMS mandiri untuk 42 fungsionaris aktif, integritas shared database terjaga 100%, dan automasi pelacakan kompetisi riset.",
-          liveUrl: "https://perisai-umi.com",
-          repoUrl: "https://github.com/Justrifkyy",
-        },
+          masalah: "Organisasi butuh satu kanal resmi yang kontennya bisa diperbarui pengurus sendiri setiap periode, tanpa menyentuh kode sumber.",
+          peran: "Pengembang tunggal, dari rancangan sampai rilis.",
+          proses: "Versi awal dibangun dengan Laravel dan tersedia di GitHub. Platform kemudian dibangun ulang dengan Next.js, Prisma, dan Turso, dengan portal publik dan CMS internal yang terpisah.",
+          tools: "Next.js 16, React 19, TypeScript, Tailwind CSS, Prisma, Turso",
+          hasil: "Aktif digunakan sebagai situs resmi di perisaiumi.web.id. Repo publik memuat versi awal berbasis Laravel.",
+          liveUrl: "https://perisaiumi.web.id",
+          repoUrl: "https://github.com/Justrifkyy/PerisaiUMI-Profile"
+        }
       },
       {
-        id: "fashion-sale-system",
+        id: "sempat",
         number: "02",
-        title: "Mandiri Global — Fashion Sale System",
-        description: "Platform e-commerce pakaian & fashion retail (Mandiri Global) dengan inventaris stok per varian, limit bayar 15 menit, gateway Midtrans, dan kalkulasi ongkir Biteship.",
-        thumbnail: "/images/projecte-commerce.png",
-        status: "LIVE",
+        title: "SEMPAT — Monitoring Penjadwalan Kegiatan Mahasiswa",
+        description: "Aplikasi web penjadwalan dan undangan kegiatan berbasis microservices, dengan notifikasi WhatsApp dan email lewat RabbitMQ.",
+        thumbnail: "/images/projects/sempat.webp",
+        status: "PUBLIC REPO",
         category: "web",
-        tags: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "Midtrans Payment"],
+        tags: [
+          "Next.js 15",
+          "Node.js",
+          "Express",
+          "MySQL",
+          "RabbitMQ",
+          "Microservices"
+        ],
         rotation: "1.2deg",
         caseStudy: {
-          masalah: "Toko retail fashion Mandiri Global memerlukan sistem e-commerce terdedikasi untuk menangani pesanan mandiri, mengontrol stok varian (ukuran & warna) secara real-time, mengeliminasi pesanan menggantung dengan timer pembatalan 15 menit, serta integrasi gateway pembayaran otomatis.",
-          peran: "Fullstack Web Developer — merancang arsitektur aplikasi e-commerce, skema relasi basis data PostgreSQL dengan Prisma, integrasi webhook pembayaran Midtrans, dan antarmuka katalog responsif.",
-          proses: "Mengembangkan aplikasi dengan Next.js App Router & TypeScript, manajemen mutasi stok atomik dengan batas reservasi 15 menit, integrasi Midtrans Snap API dan webhook status transaksi, kalkulasi ongkos kirim ekspedisi via Biteship, serta dashboard admin untuk manajemen katalog produk.",
-          tools: "Next.js, TypeScript, Tailwind CSS, Prisma ORM, PostgreSQL, Midtrans Payment, Biteship API",
-          hasil: "Sistem e-commerce beroperasi secara live dan stabil, checkout mandiri tanpa rekap manual, zero over-selling berkat reservasi stok per varian, dan rekonsiliasi pembayaran otomatis.",
-          liveUrl: "https://fashion-sale-system.vercel.app/",
-          repoUrl: "https://github.com/Justrifkyy/fashionSale-System",
-        },
+          masalah: "Mengirim undangan dan pengingat ke banyak peserta sekaligus bisa membuat aplikasi lambat dan terbentur batas laju layanan pihak ketiga.",
+          peran: "Mengerjakan seluruh kode aplikasi dalam tim riset kampus.",
+          proses: "Memisahkan layanan auth, jadwal, kehadiran, dan notifikasi. Pengiriman didelegasikan ke antrean RabbitMQ, dipecah per kelompok, dan dibatasi dengan prefetch agar tetap di bawah rate limit.",
+          tools: "Next.js 15, Node.js, Express, MySQL, RabbitMQ, WhatsApp Cloud API, JWT",
+          hasil: "1.011 pesan WhatsApp terkirim 100% dalam uji terkontrol, sekitar 17 pesan per detik. Hak cipta tercatat di Kementerian Hukum (No. 001032575).",
+          repoUrl: "https://github.com/Justrifkyy/event-scheduler-microservices"
+        }
       },
       {
-        id: "prompt-verse",
+        id: "fashion-sale",
         number: "03",
-        title: "PromptVerse AI Studio",
-        description: "Developer workspace split-screen untuk pengujian, evaluasi, dan streaming orkestrasi prompt LLM secara real-time.",
-        thumbnail: "/images/project-aistudio.jpg",
+        title: "Mandiri Global — Storefront Fashion",
+        description: "Etalase e-commerce fashion satu toko bergaya neo-brutalist, lengkap dengan katalog dan antarmuka panel admin.",
+        thumbnail: "/images/projects/fashion-sale.webp",
         status: "WIP",
         category: "web",
-        tags: ["Next.js", "AI SDK", "Monaco Editor", "PostgreSQL", "Tailwind"],
+        tags: [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS"
+        ],
         rotation: "-0.8deg",
         caseStudy: {
-          masalah: "Developer dan engineer AI kesulitan membandingkan respon berbagai model bahasa besar (LLM) secara berdampingan dengan kalkulasi biaya token real-time.",
-          peran: "Fullstack Developer — arsitektur backend streaming token dan antarmuka split-screen editor kode.",
-          proses: "Menggabungkan Vercel AI SDK dengan Monaco Code Editor, multi-model streaming parallel, dan parser markdown interaktif.",
-          tools: "Next.js 16, Vercel AI SDK, TypeScript, Monaco Editor, Tailwind CSS",
-          hasil: "Digunakan oleh 350+ developer beta tester dengan kepuasan tinggi dalam mempercepat proses prototyping prompt AI.",
-          liveUrl: "https://promptverse.dev",
-          repoUrl: "https://github.com/Justrifkyy/promptverse-ide",
-        },
+          masalah: "Toko fashion butuh etalase dengan identitas visual kuat dan katalog yang mudah dijelajahi, serta panel untuk mengelola produk dan pesanan.",
+          peran: "Fullstack Developer.",
+          proses: "Membangun halaman belanja dan antarmuka admin untuk produk, kategori, pesanan, dan konten, dengan logika perhitungan total pesanan yang terpisah dari UI.",
+          tools: "Next.js 16, React 19, TypeScript, Tailwind CSS",
+          hasil: "Demo storefront sudah online. Integrasi pembayaran Midtrans dan ongkir Biteship masih dalam rencana pengembangan.",
+          liveUrl: "https://fashion-sale-system.vercel.app",
+          repoUrl: "https://github.com/Justrifkyy/fashionSale-System"
+        }
       },
-
-      // ==========================================
-      // BAGIAN 2: MOBILE APPS (ANDROID / FLUTTER) (3 DISPLAY)
-      // ==========================================
       {
-        id: "agroscan-mobile",
+        id: "manga-transactions",
         number: "04",
-        title: "AgroScan Mobile — AI Plant Disease Detector",
-        description: "Aplikasi mobile Android berbasis Flutter untuk deteksi dini penyakit daun tanaman pangan melalui kamera dan machine learning on-device offline.",
-        thumbnail: "/images/project-flutter.jpg",
-        status: "LIVE",
-        category: "mobile",
-        tags: ["Flutter", "Dart", "Android", "TensorFlow Lite", "SQLite Offline"],
-        rotation: "-1.2deg",
+        title: "Sistem Transaksi Manga' Travel",
+        description: "Aplikasi back-office untuk memantau mutasi saldo agen travel, mengimpor laporan Excel/CSV, dan mencetak struk.",
+        thumbnail: "/images/projects/manga-transactions.webp",
+        status: "PUBLIC REPO",
+        category: "web",
+        tags: [
+          "Next.js 16",
+          "TypeScript",
+          "Prisma",
+          "MySQL",
+          "Zod",
+          "Vitest"
+        ],
+        rotation: "1deg",
         caseStudy: {
-          masalah: "Petani di daerah agrikultur pedesaan kesulitan mendiagnosis penyakit daun tanaman secara cepat tanpa koneksi internet yang stabil di lapangan.",
-          peran: "Mobile Software Engineer — merancang arsitektur Flutter, integrasi pipeline machine learning on-device, dan arsitektur database offline-first.",
-          proses: "Mengintegrasikan model TensorFlow Lite untuk inferensi langsung di perangkat tanpa kuota internet, sinkronisasi background saat internet pulih, serta optimasi rendering 60 FPS.",
-          tools: "Flutter 3, Dart, TensorFlow Lite, SQLite Offline-First, Bloc State Management, Camera API",
-          hasil: "Diagnosis akurat 94.2% dalam waktu di bawah 0.4 detik secara offline, telah diuji coba pada 3 kelompok tani lokal.",
-          liveUrl: "https://github.com/Justrifkyy",
-          repoUrl: "https://github.com/Justrifkyy/agroscan-mobile",
-        },
+          masalah: "Mutasi saldo, transaksi terkait satu pesanan, dan pencetakan struk perlu dikelola di satu tempat dengan perhitungan uang yang akurat.",
+          peran: "Fullstack Developer.",
+          proses: "Uang diproses sebagai BigInt agar bebas galat pembulatan. Transaksi bertanggal mundur memicu hitung ulang saldo secara atomik, dan impor memakai hash SHA-256 untuk mencegah data ganda.",
+          tools: "Next.js 16, React 19, TypeScript, Tailwind CSS, Prisma, MySQL, Zod, Vitest",
+          hasil: "Tersedia filter multi-kriteria, akses admin dan agen, audit log, serta cetak struk 58mm, 80mm, dan A4. Logika domain diuji dengan Vitest.",
+          repoUrl: "https://github.com/Justrifkyy/mangaTravelInvoice-System"
+        }
       },
       {
-        id: "karsapay-mobile",
+        id: "arjuna",
         number: "05",
-        title: "KarsaPay Mobile — Digital Wallet & QRIS Android",
-        description: "Aplikasi dompet digital & pencatatan transaksi merchant UMKM berbasis Android dengan scanner QRIS instan dan audit saldo real-time.",
-        thumbnail: "/images/project-karsapay.jpg",
+        title: "ARJUNA — Skrining Sanitasi Transportasi",
+        description: "Sistem mobile dan web untuk pemeriksaan sanitasi kapal dan pesawat di BBKK Makassar, Kementerian Kesehatan.",
+        thumbnail: "/images/projects/arjuna.webp",
         status: "LIVE",
         category: "mobile",
-        tags: ["Flutter", "Dart", "Android", "QRIS Scanner", "Bloc", "Local Auth"],
-        rotation: "1deg",
-        caseStudy: {
-          masalah: "Pedagang UMKM lokal membutuhkan aplikasi kasir dan dompet digital yang ringan, tidak lemot di smartphone Android entry-level, dan mendukung transaksi QRIS cepat.",
-          peran: "Mobile Developer — merancang UI/UX neo-brutalist dengan kontras tinggi, arsitektur state management Bloc, dan integrasi modul kamera barcode/QRIS.",
-          proses: "Membangun scanner QR berkecepatan tinggi, penyimpanan kredensial aman dengan Flutter Secure Storage, autentikasi biometrik fingerprint, serta riwayat mutasi instan.",
-          tools: "Flutter 3, Dart, Mobile Scanner, Bloc State Management, Secure Storage, Biometric API",
-          hasil: "Waktu scanning QRIS di bawah 200ms, ukuran instalasi APK ringan (<18 MB), dan antarmuka ramah pengguna bagi pelaku usaha mikro.",
-          liveUrl: "https://github.com/Justrifkyy",
-          repoUrl: "https://github.com/Justrifkyy/karsapay-mobile",
-        },
-      },
-      {
-        id: "yukngaji-android",
-        number: "06",
-        title: "YukNgaji Android — Al-Quran & Daily Habit Tracker",
-        description: "Aplikasi Android pembacaan Al-Quran digital offline, penanda tilawah harian, audio murottal, dan pengingat waktu sholat terintegrasi waktu lokal.",
-        thumbnail: "/images/project-yukngaji.jpg",
-        status: "OPEN SOURCE",
-        category: "mobile",
-        tags: ["Flutter", "Dart", "Android", "Hive DB", "Audio Player", "Clean Arch"],
-        rotation: "-0.8deg",
-        caseStudy: {
-          masalah: "Banyak aplikasi religi mobile yang penuh iklan mengganggu, boros baterai, dan tidak dapat digunakan ketika berada di luar jangkauan jaringan internet.",
-          peran: "Mobile Software Engineer — merancang arsitektur Clean Architecture, integrasi audio murottal berlatensi rendah, dan database lokal Al-Quran 30 Juz.",
-          proses: "Menggunakan database NoSQL Hive untuk loading teks ayat instan 0ms, audio caching background, kalkulasi waktu sholat berbasis koordinat GPS perangkat, dan penanda streak tilawah.",
-          tools: "Flutter, Dart, Hive Local Database, Just Audio, Geolocation, Clean Architecture",
-          hasil: "100% bebas iklan mengganggu, konsumsi memori RAM di bawah 65MB, dan performa scrolling mushaf sangat halus di berbagai tipe perangkat Android.",
-          liveUrl: "https://github.com/Justrifkyy",
-          repoUrl: "https://github.com/Justrifkyy/yukngaji-android",
-        },
-      },
-
-      // ==========================================
-      // BAGIAN 3: MULTI-PLATFORM (3 DISPLAY)
-      // ==========================================
-      {
-        id: "fleettrack-pro",
-        number: "07",
-        title: "FleetTrack Pro — Cross-Platform Logistics System",
-        description: "Sistem pelacakan armada logistik real-time terintegrasi untuk Web Dashboard Operasional dan Mobile Driver App Android dengan telemetri GPS berlatensi rendah.",
-        thumbnail: "/images/project-multiplatform.jpg",
-        status: "LIVE",
-        category: "multiplatform",
-        tags: ["Multi-Platform", "Flutter Android", "Next.js 16", "Go Backend", "WebSockets"],
+        tags: [
+          "Flutter",
+          "Riverpod",
+          "Next.js 16",
+          "TypeScript",
+          "Firebase",
+          "Cloudflare R2"
+        ],
         rotation: "-1.2deg",
         caseStudy: {
-          masalah: "Perusahaan distribusi kesulitan mengoordinasikan rute armada darat secara real-time antara manajer operasional di kantor dan supir di jalan.",
-          peran: "Fullstack & Multi-Platform Engineer — merancang backend microservice Go berkecepatan tinggi, web dashboard manajer, serta aplikasi mobile supir Android.",
-          proses: "Menerapkan streaming telemetri via WebSockets, background location tracking hemat baterai pada Android, dan visualisasi pemetaan rute berbasis Mapbox GL di Web.",
-          tools: "Next.js 16, Flutter (Android), Go (Golang), WebSockets, PostgreSQL, Mapbox GL",
-          hasil: "Mengurangi deviasi rute pengiriman sebesar 35% dan menekan biaya konsumsi bahan bakar armada hingga 18% per bulan.",
-          liveUrl: "https://github.com/Justrifkyy",
-          repoUrl: "https://github.com/Justrifkyy/fleettrack-pro",
-        },
+          masalah: "Pemeriksaan sanitasi kapal dan pesawat melibatkan deklarasi, bukti lapangan, verifikasi petugas, dan dokumen resmi yang perlu tersambung dalam satu alur.",
+          peran: "Pengembang tunggal aplikasi mobile, portal web, dan API.",
+          proses: "Checklist dinamis dibaca dari database sehingga formulir bisa berubah tanpa rilis ulang. Foto dilengkapi GPS, tanda tangan diverifikasi PIN, dan media privat diakses lewat presigned URL.",
+          tools: "Flutter, Riverpod, Next.js 16, TypeScript, Firebase, Cloudflare R2",
+          hasil: "Alur lengkap dari deklarasi sampai dokumen PDF, dengan akses 4 peran, template berversi, ekspor CSV/XLSX/PDF, dan log audit.",
+          liveUrl: "https://bbkk-sanitation-system.vercel.app",
+          repoUrl: "https://github.com/Justrifkyy/BBKKSanitation-System"
+        }
       },
       {
-        id: "makassar-creative-hub",
-        number: "08",
-        title: "Makassar Creative Hub — Open Directory & Event Portal",
-        description: "Direktori interaktif dan kalender kegiatan kolaboratif untuk pegiat industri kreatif, developer, dan komunitas teknologi di Indonesia Timur.",
-        thumbnail: "/images/project-makassarhub.jpg",
-        status: "OPEN SOURCE",
-        category: "multiplatform",
-        tags: ["Multi-Platform", "Next.js 16", "Flutter Android", "Supabase", "Open Source"],
-        rotation: "1deg",
+        id: "runway-finance",
+        number: "06",
+        title: "Runway Finance — Keuangan untuk Freelancer",
+        description: "Aplikasi Android yang menjawab satu pertanyaan: berapa hari saya bisa bertahan dengan uang yang ada sekarang?",
+        thumbnail: "/images/projects/runway-finance.webp",
+        status: "PUBLIC REPO",
+        category: "mobile",
+        tags: [
+          "Flutter",
+          "Dart",
+          "Android",
+          "Riverpod",
+          "Drift",
+          "SQLite"
+        ],
+        rotation: "1.2deg",
         caseStudy: {
-          masalah: "Informasi acara komunitas kreatif dan tech meetup di Makassar tersebar sporadis di media sosial tanpa arsip terpusat dan pendaftaran yang rapi.",
-          peran: "Lead Maintainer & Software Engineer — memprakarsai proyek open-source, merancang identitas visual, dan membangun portal web serta aplikasi mobile companion.",
-          proses: "Membangun sistem otentikasi Supabase, moderasi agenda crowdsourced, sinkronisasi kalender ke Google & Apple Calendar, serta notifikasi jadwal kegiatan.",
-          tools: "Next.js App Router, Flutter Android, Supabase Auth & DB, Tailwind CSS v4, Lucide Icons",
-          hasil: "Memfasilitasi 40+ event komunitas sepanjang tahun dan menghubungkan lebih dari 1,200 talenta kreatif serta developer aktif.",
-          liveUrl: "https://github.com/Justrifkyy",
-          repoUrl: "https://github.com/Justrifkyy/makassar-creative-hub",
-        },
+          masalah: "Pekerja berpendapatan tidak tetap sulit memakai aplikasi keuangan yang mengandalkan gaji bulanan.",
+          peran: "Mobile Developer.",
+          proses: "Logika bisnis ditulis dalam Dart murni yang terpisah dari UI. Saldo selalu diturunkan dari buku besar transaksi, dan data disimpan lokal dengan Drift (SQLite).",
+          tools: "Flutter, Dart, Riverpod, Drift, SQLite, Google Drive API",
+          hasil: "Fitur hitung runway, amplop anggaran, bantalan bulan depan, dan streak puasa jajan, dengan pencadangan ke Google Drive pengguna. Tampilan pada gambar memakai data contoh.",
+          repoUrl: "https://github.com/Justrifkyy/FinanceManajement-System"
+        }
       },
       {
-        id: "devpulse-multiplatform",
-        number: "09",
-        title: "DevPulse — Desktop & Mobile System Monitor",
-        description: "Aplikasi monitoring performa server, container Docker, dan metrik aplikasi secara real-time untuk Flutter Desktop (Windows/Linux) dan Flutter Android.",
-        thumbnail: "/images/project-devpulse.jpg",
+        id: "shallot-expert",
+        number: "07",
+        title: "Sistem Pakar Penyakit Bawang Merah",
+        description: "Sistem pakar web untuk mendiagnosis penyakit daun bawang merah dengan Forward Chaining dan Certainty Factor.",
+        thumbnail: "/images/projects/shallot-expert.webp",
         status: "LIVE",
-        category: "multiplatform",
-        tags: ["Multi-Platform", "Flutter Desktop", "Flutter Android", "Rust Core", "WebSockets"],
+        category: "expert",
+        tags: [
+          "Laravel 12",
+          "PHP",
+          "MySQL",
+          "Forward Chaining",
+          "Certainty Factor"
+        ],
         rotation: "-0.8deg",
         caseStudy: {
-          masalah: "Developer dan sysadmin sering kali harus membuka banyak terminal terpisah untuk memeriksa utilitas CPU, RAM, container Docker, dan latency API server jarak jauh.",
-          peran: "Multi-Platform Software Engineer — merancang arsitektur aplikasi lintas platform untuk desktop Windows dan Android menggunakan satu basis kode Flutter.",
-          proses: "Menghubungkan core telemetry agent via streaming WebSockets terenkripsi, visualisasi grafik performa interaktif, dan notifikasi peringatan ambang batas server down.",
-          tools: "Flutter 3 (Desktop & Mobile), Dart, Rust Telemetry Agent, WebSockets, Secure Channels",
-          hasil: "Satu codebase untuk Desktop dan Mobile, footprint memori sangat rendah (<40MB di background), dan latency pembaruan metrik <50ms.",
-          liveUrl: "https://github.com/Justrifkyy",
-          repoUrl: "https://github.com/Justrifkyy/devpulse-monitor",
-        },
+          masalah: "Gejala penyakit daun bawang merah sering mirip, sehingga petani sulit menentukan penyebabnya sejak dini.",
+          peran: "Fullstack Developer.",
+          proses: "Forward Chaining mencocokkan gejala dengan aturan pakar, lalu Certainty Factor menghitung tingkat keyakinan dari bobot pakar dan jawaban pengguna.",
+          tools: "Laravel 12, PHP, MySQL, Forward Chaining, Certainty Factor",
+          hasil: "Mencakup 6 penyakit, 13 gejala, dan 107 aturan. Petani bisa berkonsultasi tanpa login, dan admin mengelola basis pengetahuan lewat panel.",
+          liveUrl: "https://shallot-expert-system.vercel.app",
+          repoUrl: "https://github.com/Justrifkyy/shallotExpert-system"
+        }
       },
+      {
+        id: "mango-expert",
+        number: "08",
+        title: "Sistem Pakar Penyakit Mangga Harum Manis",
+        description: "Sistem pakar web untuk mendiagnosis penyakit mangga Harum Manis dengan Forward Chaining dan Naive Bayes.",
+        thumbnail: "/images/projects/mango-expert.webp",
+        status: "LIVE",
+        category: "expert",
+        tags: [
+          "Laravel 12",
+          "PHP",
+          "MySQL",
+          "Forward Chaining",
+          "Naive Bayes"
+        ],
+        rotation: "1deg",
+        caseStudy: {
+          masalah: "Petani perlu cara cepat mengenali penyakit mangga dari gejala yang terlihat di kebun.",
+          peran: "Fullstack Developer.",
+          proses: "Pengguna mencocokkan foto gejala lewat tanya jawab. Forward Chaining menelusuri aturan, lalu Naive Bayes menghitung probabilitas tiap penyakit.",
+          tools: "Laravel 12, PHP, MySQL, Forward Chaining, Naive Bayes",
+          hasil: "Menelusuri 85 aturan, terbuka tanpa login, dan dilengkapi panel admin untuk mengelola penyakit, gejala, aturan, dan nilai probabilitas.",
+          liveUrl: "https://mango-disease-diagnosis-system.vercel.app",
+          repoUrl: "https://github.com/Justrifkyy/mangoDiseaseDiagnosis-System"
+        }
+      }
     ],
   },
 
@@ -553,44 +597,51 @@ export const portfolioDataId: PortfolioData = {
         title: "WEB & BACKEND",
         color: "primary",
         items: [
-          "Next.js 16 (App Router)",
-          "React 19",
+          "Next.js",
+          "React",
           "TypeScript",
-          "Tailwind CSS v4",
-          "Node.js & Express",
-          "PostgreSQL & Prisma ORM",
-          "RESTful APIs",
-          "WebSockets & Realtime",
-          "Web Performance & SEO",
-        ],
+          "Tailwind CSS",
+          "Node.js",
+          "Express",
+          "PHP",
+          "Laravel",
+          "REST APIs",
+          "WebSockets"
+        ]
       },
       {
-        title: "MOBILE (ANDROID)",
+        title: "MOBILE & DATABASE",
         color: "accentPink",
         items: [
-          "Flutter & Dart",
-          "Android App Development",
-          "Offline-First & SQLite",
-          "State Management (Bloc / Provider)",
-          "REST API Integration",
-          "Local Auth & QR Scanner",
-          "Responsive Mobile UI/UX",
-        ],
+          "Flutter",
+          "Dart",
+          "Android",
+          "PostgreSQL",
+          "MySQL",
+          "SQLite",
+          "Turso",
+          "Firebase Firestore",
+          "Prisma ORM"
+        ]
       },
       {
-        title: "MULTI-PLATFORM & TOOLS",
+        title: "ARSITEKTUR & TOOLS",
         color: "accentBlue",
         items: [
-          "Cross-Platform System Architecture",
-          "Git & GitHub Actions CI/CD",
-          "Docker Containers",
-          "Turso & Cloud Databases",
-          "Clean Architecture",
-          "Linux Shell & Troubleshooting",
-          "Figma & UI Prototyping",
-          "REST & WebSocket APIs",
-        ],
-      },
+          "Microservices",
+          "Event-Driven Architecture",
+          "Message Queues",
+          "Serverless APIs",
+          "RBAC",
+          "Monorepo",
+          "Git",
+          "GitHub Actions",
+          "Docker",
+          "RabbitMQ",
+          "Linux",
+          "Figma"
+        ]
+      }
     ],
   },
 
@@ -600,150 +651,267 @@ export const portfolioDataId: PortfolioData = {
     educationLabel: "PENDIDIKAN FORMAL",
     allLabel: "SEMUA",
     statusBadge: "STATUS • MAHASISWA AKTIF",
-    statusTitle: "Kompetensi & Kesiapan Rekayasa",
+    statusTitle: "Terbuka untuk Kolaborasi",
     statusOrg: "Universitas Muslim Indonesia (UMI)",
-    statusSummary: "Fokus pada Software Engineering, arsitektur Web & Mobile Android, Clean Architecture, serta siap berkolaborasi dalam proyek profesional.",
-    statusTags: ["Clean Architecture", "Code Review", "Mentoring", "Problem Solving"],
+    statusSummary: "Tersedia untuk proyek freelance dan peran full-time di bidang web, mobile, dan backend.",
+    statusTags: ["Next.js","Laravel","Flutter","TypeScript"],
     items: [
       {
+        period: "MARET 2026 — SEKARANG",
+        title: "Kepala Departemen Riset dan Teknologi",
+        org: "UKM PERISAI UMI",
+        summary: "Memimpin program kerja dan inovasi teknologi organisasi. Sebelumnya menjadi Staf Ahli sejak Maret 2025: meneliti tren teknologi, mengisi sesi berbagi, dan mendukung kebutuhan teknis.",
+        tags: [
+          "Leadership",
+          "Next.js",
+          "Riset"
+        ],
+        type: "work"
+      },
+      {
         period: "JULI 2026 — AGUSTUS 2026",
-        title: "Backend Developer — Kuliah Kerja Profesi (KKP)",
+        title: "Backend Developer (Magang KKP)",
         org: "Manga Travel",
-        summary: "Melaksanakan program Kuliah Kerja Profesi (KKP) selama satu bulan penuh sebagai Backend Developer. Bertanggung jawab merancang arsitektur RESTful API, optimalisasi database, dan integrasi modul sistem layanan pemesanan perjalanan Manga Travel.",
-        tags: ["PHP", "Laravel", "REST API", "MySQL"],
-        type: "work",
+        summary: "Merancang endpoint REST API untuk layanan pemesanan perjalanan, serta mengelola alur kerja database dan integrasi layanan pemesanan.",
+        tags: [
+          "Laravel",
+          "REST API",
+          "MySQL"
+        ],
+        type: "work"
       },
       {
-        period: "DESEMBER 2024 — SEKARANG",
+        period: "JANUARI 2025 — SEKARANG",
         title: "Asisten Laboratorium Komputer",
-        org: "Laboratorium Komputer — Universitas Muslim Indonesia (UMI)",
-        summary: "Bertugas mendampingi jalannya praktikum pemrograman dan rekayasa perangkat lunak mahasiswa, membimbing problem-solving kode, serta membantu pemeliharaan infrastruktur laboratorium komputer.",
-        tags: ["Java", "Linux", "Troubleshooting", "Clean Architecture"],
-        type: "work",
-      },
-      {
-        period: "2023 — SEKARANG (2026)",
-        title: "S1 Teknik Informatika (Semester 7)",
-        org: "Universitas Muslim Indonesia (UMI)",
-        summary: "Mendalami Software Engineering, struktur data, dan rekayasa perangkat lunak. Aktif membangun platform digital InformationPerisai-System untuk UKM PERISAI UMI serta berbagai aplikasi Web dan Mobile Android.",
-        tags: ["Next.js", "Flutter", "Android", "TypeScript"],
-        type: "education",
+        org: "Universitas Muslim Indonesia",
+        summary: "Mendampingi praktikum pemrograman, jaringan komputer, dan konfigurasi perangkat keras. Membantu mahasiswa menelusuri error kode, memeriksa tugas, dan menyiapkan komputer lab.",
+        tags: [
+          "Pemrograman",
+          "Jaringan",
+          "Troubleshooting"
+        ],
+        type: "work"
       },
       {
         period: "2022",
-        title: "Praktik Kerja Lapangan (PKL) / IT Support",
+        title: "IT Support (Praktik Kerja Lapangan)",
         org: "MD Komputer Maros",
-        summary: "Menangani perbaikan hardware & software komputer, instalasi sistem operasi, perakitan PC, konfigurasi jaringan lokal (LAN), serta pelayanan teknis perangkat konsumen.",
-        tags: ["Hardware", "Linux", "Troubleshooting"],
-        type: "work",
+        summary: "Menangani kerusakan hardware dan software, instalasi sistem operasi, perakitan PC, dan konfigurasi LAN.",
+        tags: [
+          "Hardware",
+          "LAN",
+          "Troubleshooting"
+        ],
+        type: "work"
+      },
+      {
+        period: "2023 — SEKARANG",
+        title: "S1 Teknik Informatika",
+        org: "Universitas Muslim Indonesia",
+        summary: "Semester 7 dengan IPK 4,00, diperkirakan lulus April 2027. Tugas akhir tentang deteksi malware statis dengan stacking ensemble dan SHAP.",
+        tags: [
+          "Machine Learning",
+          "Software Engineering"
+        ],
+        type: "education"
       },
       {
         period: "2019 — 2022",
         title: "Teknik Komputer dan Jaringan (TKJ)",
         org: "SMK Kebangsaan Indonesia Maros",
-        summary: "Mempelajari dasar rekayasa jaringan komputer dan pemrograman. Berperan aktif sebagai Asisten Lab Pemrograman dan IT Support sekolah dalam pemeliharaan lab komputer serta pendampingan praktikum siswa.",
-        tags: ["Networking", "Troubleshooting", "Basics"],
-        type: "education",
-      },
+        summary: "Mempelajari dasar rekayasa jaringan komputer dan pemrograman.",
+        tags: [
+          "Jaringan",
+          "Troubleshooting"
+        ],
+        type: "education"
+      }
     ],
   },
 
+  achievements: {
+    heading: {
+      label: "05 / PRESTASI",
+      text: "PENGHARGAAN & RISET"
+    },
+    description: "Kompetisi, publikasi ilmiah, dan hak cipta. Klik gambar untuk melihat sertifikat aslinya.",
+    viewButton: "LIHAT SERTIFIKAT",
+    publicationsLabel: "PUBLIKASI",
+    copyrightsLabel: "HAK CIPTA PROGRAM KOMPUTER",
+    awards: [
+      {
+        id: "siif-gold-prize",
+        title: "Gold Prize & Special Prize",
+        event: "Seoul International Invention Fair 2024",
+        detail: "Candidate College, layanan mentoring beasiswa luar negeri berbasis AI. Special Prize dari Korea Institute of Patent Information (tim 7 orang).",
+        year: "2024",
+        image: "/images/certificates/siif-gold-prize.webp"
+      },
+      {
+        id: "iicro-third-place",
+        title: "Juara 3 Business Plan Competition",
+        event: "Konferensi Internasional IICRO 2024",
+        detail: "Diselenggarakan bersama International Islamic University Malaysia (tim 3 orang).",
+        year: "2024",
+        image: "/images/certificates/iicro-third-place.webp"
+      },
+      {
+        id: "kmi-award-finalist",
+        title: "Finalis KMI Award 2026",
+        event: "KMI Expo XVII",
+        detail: "Kategori Bisnis Digital Tahapan Awal untuk usaha Home Workers.",
+        year: "2026",
+        image: "/images/certificates/kmi-award-finalist.webp"
+      },
+      {
+        id: "business-fair-finalist",
+        title: "Finalis Business Plan Competition",
+        event: "Business Fair 2024, Universitas Lampung",
+        detail: "Untuk produk OrgansLearn (tim 3 orang).",
+        year: "2024",
+        image: "/images/certificates/business-fair-finalist.webp"
+      },
+      {
+        id: "phac-harapan-1",
+        title: "Juara Harapan 1 Video Edukasi",
+        event: "Public Health Award Competition 2024",
+        detail: "Kategori Video Edukasi Kesehatan pada rangkaian RAPIMNAS ISMKMI (tim 4 orang).",
+        year: "2024",
+        image: "/images/certificates/phac-harapan-1.webp"
+      },
+      {
+        id: "eiconcit-presenter",
+        title: "Presenter Konferensi",
+        event: "The 6th EIConCIT 2024",
+        detail: "East Indonesia Conference on Computer and Information Technology, Makassar.",
+        year: "2024",
+        image: "/images/certificates/eiconcit-presenter.webp"
+      }
+    ],
+    publications: [
+      {
+        title: "Event-Driven Architecture for Real-Time Notification Systems in Student Environments: A Performance and Scalability Study Using the WhatsApp API",
+        meta: "MATICS (Sinta 3), 18(1), 59–70, 2026",
+        note: "Belluano, P. L. L., Majid, A., Fuad, M. N., & Scania, M. R. S."
+      },
+      {
+        title: "Stacking Ensemble of Gradient Boosting and Deep Tabular Networks with SHAP-Based Explainability for Static Malware Detection on EMBER 2018",
+        meta: "Diterima, Jurnal Ilmiah Kursor, Universitas Trunojoyo Madura",
+        note: "Penulis pertama (tugas akhir)"
+      }
+    ],
+    copyrights: [
+      {
+        title: "SEMPAT — Sistem Monitoring Penjadwalan Terpadu Kegiatan Mahasiswa",
+        meta: "No. 001032575 • 2025",
+        note: "Tercatat di Kementerian Hukum"
+      },
+      {
+        title: "KananTojeng Songko Guru",
+        meta: "No. 000971984 • 2025",
+        note: "Salah satu dari 6 pencipta"
+      }
+    ]
+  },
+
   certificates: {
-    heading: { label: "05 / LISENSI", text: "SERTIFIKASI & KOMPETENSI" },
-    description: "Kualifikasi resmi dan lisensi kompetensi di bidang Software Engineering (Web, Mobile Android, dan Cloud Architecture). Klik untuk melihat sertifikat.",
+    heading: { label: "06 / LISENSI", text: "SERTIFIKASI & KOMPETENSI" },
+    description: "Sertifikat kompetensi BNSP dan kelas Dicoding di bidang web, AI, dan data. Sertifikat Dicoding bisa diverifikasi langsung di situs resminya.",
     verifyButton: "VERIFIKASI RESMI",
     previewButton: "LIHAT SERTIFIKAT",
     items: [
       {
-        id: "cert-flutter",
-        title: "Belajar Membangun Aplikasi Multi-Platform (Flutter)",
-        issuer: "Dicoding Indonesia / Google Authorized",
-        year: "2024",
-        category: "Mobile",
-        credentialId: "DCD-FLUTTER-8921",
-        credentialUrl: "https://www.dicoding.com",
-        badgeColor: "accentPink",
-        image: "/images/cert-flutter.jpg",
-      },
-      {
-        id: "cert-frontend-expert",
-        title: "Menjadi Front-End Web Developer Expert",
-        issuer: "Dicoding Indonesia",
-        year: "2024",
+        id: "bnsp-junior-web-developer",
+        title: "Junior Web Developer (Pengembang Web Pratama)",
+        issuer: "BNSP / LSP BPPTIK",
+        year: "2025",
         category: "Web",
-        credentialId: "DCD-FE-EXPERT-7142",
-        credentialUrl: "https://www.dicoding.com",
+        credentialId: "62010 2513 4 0010952 2025",
         badgeColor: "primary",
-        image: "/images/cert-frontend.jpg",
+        image: "/images/certificates/bnsp-junior-web-developer.webp"
       },
       {
-        id: "cert-bnsp",
-        title: "Sertifikasi Profesi Junior Web Developer",
-        issuer: "Badan Nasional Sertifikasi Profesi (BNSP)",
-        year: "2023",
-        category: "Software Eng",
-        credentialId: "BNSP-TIK-09218",
-        credentialUrl: "https://bnsp.go.id",
-        badgeColor: "accentBlue",
-        image: "/images/cert-bnsp.jpg",
-      },
-      {
-        id: "cert-aws",
-        title: "AWS Cloud Practitioner Essentials",
-        issuer: "Amazon Web Services (AWS)",
-        year: "2023",
-        category: "Cloud",
-        credentialId: "AWS-CP-883109",
-        credentialUrl: "https://aws.amazon.com",
-        badgeColor: "primary",
-        image: "/images/cert-aws.jpg",
-      },
-      {
-        id: "cert-solid",
-        title: "Prinsip Pemrograman SOLID & Clean Architecture",
-        issuer: "Dicoding Academy",
-        year: "2024",
-        category: "Architecture",
-        credentialId: "DCD-SOLID-5501",
-        credentialUrl: "https://www.dicoding.com",
+        id: "dicoding-llm",
+        title: "Pengembangan Generative AI berbasis LLM",
+        issuer: "Dicoding Indonesia",
+        year: "2026",
+        category: "AI",
+        credentialId: "L4PQ9OR47PO1",
+        credentialUrl: "https://www.dicoding.com/certificates/L4PQ9OR47PO1",
         badgeColor: "accentPink",
-        image: "/images/cert-solid.jpg",
+        image: "/images/certificates/dicoding-llm.webp"
       },
       {
-        id: "cert-android",
-        title: "Pengembangan Aplikasi Android Pemula & Menengah",
-        issuer: "Google Developers / Dicoding",
-        year: "2023",
-        category: "Mobile",
-        credentialId: "DCD-ANDR-34018",
-        credentialUrl: "https://www.dicoding.com",
+        id: "dicoding-deep-learning",
+        title: "Belajar Fundamental Deep Learning",
+        issuer: "Dicoding Indonesia",
+        year: "2026",
+        category: "AI",
+        credentialId: "JLX1VN0LGZ72",
+        credentialUrl: "https://www.dicoding.com/certificates/JLX1VN0LGZ72",
         badgeColor: "accentBlue",
-        image: "/images/cert-android.jpg",
+        image: "/images/certificates/dicoding-deep-learning.webp"
       },
+      {
+        id: "dicoding-python",
+        title: "Memulai Pemrograman dengan Python",
+        issuer: "Dicoding Indonesia",
+        year: "2026",
+        category: "Python",
+        credentialId: "JMZVOYQNOXN9",
+        credentialUrl: "https://www.dicoding.com/certificates/JMZVOYQNOXN9",
+        badgeColor: "primary",
+        image: "/images/certificates/dicoding-python.webp"
+      },
+      {
+        id: "dicoding-data-science",
+        title: "Belajar Dasar Data Science",
+        issuer: "Dicoding Indonesia",
+        year: "2026",
+        category: "Data",
+        credentialId: "JLX1VN0DGZ72",
+        credentialUrl: "https://www.dicoding.com/certificates/JLX1VN0DGZ72",
+        badgeColor: "accentPink",
+        image: "/images/certificates/dicoding-data-science.webp"
+      },
+      {
+        id: "dicoding-project-management",
+        title: "Belajar Dasar Manajemen Proyek",
+        issuer: "Dicoding Indonesia",
+        year: "2026",
+        category: "Manajemen",
+        credentialId: "EYX4QD19JPDL",
+        credentialUrl: "https://www.dicoding.com/certificates/EYX4QD19JPDL",
+        badgeColor: "accentBlue",
+        image: "/images/certificates/dicoding-project-management.webp"
+      }
     ],
   },
 
   downloads: {
-    heading: { label: "06 / BAWA PULANG", text: "UNDUH BERKAS" },
+    heading: {
+      label: "07 / BAWA PULANG",
+      text: "UNDUH CV"
+    },
     items: [
       {
-        title: "CV (ATS)",
-        description: "Format ringkas, standar internasional, ramah pemindaian sistem ATS perusahaan.",
-        file: "/files/cv-rifky.pdf",
+        title: "CV BAHASA INDONESIA",
+        description: "Versi lengkap dalam bahasa Indonesia, siap dibaca sistem ATS.",
+        file: "/files/CV_Muhammad_Rifky_Saputra_Scania_ID.pdf",
         icon: "file-text",
         color: "primary",
-        button: "DOWNLOAD CV",
+        button: "DOWNLOAD CV (ID)"
       },
       {
-        title: "PORTOFOLIO PDF",
-        description: "Kumpulan karya terbaik, arsitektur sistem, dan detail studi kasus dalam satu berkas komprehensif.",
-        file: "/files/portfolio-rifky.pdf",
-        icon: "folder",
+        title: "CV BAHASA INGGRIS",
+        description: "Versi bahasa Inggris untuk lamaran internasional, siap dibaca sistem ATS.",
+        file: "/files/CV_Muhammad_Rifky_Saputra_Scania_EN.pdf",
+        icon: "file-text",
         color: "accentPink",
-        button: "DOWNLOAD PORTOFOLIO",
-      },
+        button: "DOWNLOAD CV (EN)"
+      }
     ],
-    note: "CV dan dokumen portofolio siap dikirimkan melalui email jika dibutuhkan.",
+    note: "Butuh informasi lain? Hubungi saya lewat email di bawah."
   },
 
   contact: {
@@ -768,6 +936,7 @@ export const portfolioDataId: PortfolioData = {
       successTitle: "★ PESAN BERHASIL TERKIRIM! ★",
       successMessage: "Terima kasih! Saya akan membalas pesan Anda sesegera mungkin.",
       resetButton: "KIRIM PESAN LAIN",
+      draftNotice: "Pesan belum terkirim otomatis. Draft email sudah disiapkan di aplikasi email Anda, tinggal klik kirim. Jika tidak terbuka, gunakan tombol di bawah atau salin alamat email saya.",
       mailtoFallback: "ATAU BUKA DRAFT DI GMAIL / EMAIL CLIENT",
     },
     directLabel: "HUBUNGI LANGSUNG VIA EMAIL:",
@@ -807,12 +976,12 @@ export const portfolioDataEn: PortfolioData = {
       { label: "About", href: "#about" },
       { label: "Skills", href: "#skills" },
       { label: "Experience", href: "#experience" },
-      { label: "Certificates", href: "#certificates" },
+      { label: "Achievements", href: "#achievements" },
       { label: "Contact", href: "#contact" },
     ],
     ctaButton: {
       text: "DOWNLOAD CV",
-      href: "/files/cv-rifky.pdf",
+      href: "/files/CV_Muhammad_Rifky_Saputra_Scania_EN.pdf",
     },
   },
 
@@ -879,8 +1048,8 @@ export const portfolioDataEn: PortfolioData = {
       "MULTI-PLATFORM",
     ],
     paragraphs: [
-      "Hi! I'm Muhammad Rifky Saputra Scania, an Informatics Engineering student at Universitas Muslim Indonesia (7th semester) focusing on Software Engineering. I build Web, Mobile (Android), and Multi-Platform applications.",
-      "Beyond core software engineering, I have a deep interest in Data Science, Machine Learning (ML), and Deep Learning (DL). I enjoy analyzing datasets, experimenting with intelligent models, and bridging the gap between data-driven intelligence and production-grade software.",
+      "Hi! I'm Muhammad Rifky Saputra Scania, a seventh-semester Informatics Engineering student at Universitas Muslim Indonesia with a 4.00 GPA. I build web and mobile applications with Next.js, TypeScript, Laravel, and Flutter.",
+      "I completed a backend developer internship and now lead the Research and Technology Department at UKM PERISAI UMI. Beyond application development, I study machine learning and deep learning, including malware detection research for my thesis."
     ],
     stats: [
       {
@@ -888,22 +1057,22 @@ export const portfolioDataEn: PortfolioData = {
         suffix: "+",
         label: "GitHub Repositories",
         color: "primary",
-        href: "https://github.com/Justrifkyy?tab=repositories",
+        href: "https://github.com/Justrifkyy?tab=repositories"
       },
       {
-        value: 5,
-        suffix: "+",
-        label: "Languages & Stacks",
+        value: 4,
+        suffix: ".00",
+        label: "University GPA",
         color: "accentPink",
-        href: "https://github.com/Justrifkyy",
+        href: "#experience"
       },
       {
-        value: 3,
-        suffix: "+ Yrs",
-        label: "Active Code Building",
+        value: 2,
+        suffix: "",
+        label: "Research Papers",
         color: "accentBlue",
-        href: "https://github.com/Justrifkyy",
-      },
+        href: "#achievements"
+      }
     ],
   },
 
@@ -913,8 +1082,8 @@ export const portfolioDataEn: PortfolioData = {
     totalLabel: "TOTAL PROJECTS",
     categoryLabels: {
       web: "01 / WEB DEVELOPMENT",
-      mobile: "02 / MOBILE (ANDROID)",
-      multiplatform: "03 / MULTI-PLATFORM",
+      mobile: "02 / MOBILE & MULTI-PLATFORM",
+      expert: "03 / EXPERT SYSTEMS"
     },
     prevButton: "PREVIOUS",
     nextButton: "NEXT",
@@ -933,197 +1102,215 @@ export const portfolioDataEn: PortfolioData = {
       close: "CLOSE CASE STUDY",
     },
     items: [
-      // ==========================================
-      // SECTION 1: WEB DEVELOPMENT (3 DISPLAY)
-      // ==========================================
       {
-        id: "information-perisai-system",
+        id: "perisai-umi",
         number: "01",
-        title: "InformationPerisai-System — UKM PERISAI UMI",
-        description: "Unified digital platform for the Student Research Development Center at Universitas Muslim Indonesia. Blending Dark Luxury & Scientific Prestige with a secure internal CMS.",
-        thumbnail: "/images/project-perisai.png",
+        title: "UKM PERISAI UMI Information System",
+        description: "Digital platform for UMI's student research development center: a public portal for its profile, activities, and competitions, plus an internal CMS for the committee.",
+        thumbnail: "/images/projects/perisai.webp",
         status: "LIVE",
         category: "web",
-        tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Prisma ORM", "Turso / LibSQL"],
+        tags: [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS",
+          "Prisma",
+          "Turso"
+        ],
         rotation: "-1.2deg",
         caseStudy: {
-          masalah: "Urgent migration from legacy PHP/Laravel to modern reactive web architecture, zero-code CMS autonomy for yearly committee turnovers, and shared database integrity with PSDM systems under a strict zero-destruction policy.",
-          peran: "Fullstack Web Developer / Software Engineer — architected the public portal, centralized RBAC authorization, custom staff CMS, and dual-driver database integration.",
-          proses: "Separated public routes with SSR/ISR and protected admin panel routes, designed 21 relational tables with a Schema Guard for dual-driver support (local SQLite & Turso LibSQL Cloud), and implemented dynamic deadline calculations in WITA timezone (UTC+8).",
-          tools: "Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Prisma ORM, SQLite / Turso (LibSQL), Zod",
-          hasil: "Drastic performance & SEO boost (SSR/ISR), autonomous CMS dashboard for 42 active committee officers, 100% shared database preservation without data collision, and automated research competition deadline tracking.",
-          liveUrl: "https://perisai-umi.com",
-          repoUrl: "https://github.com/Justrifkyy",
-        },
+          masalah: "The organization needed one official channel whose content each new committee could update without touching source code.",
+          peran: "Sole developer, from design to release.",
+          proses: "The first version was built with Laravel and is available on GitHub. The platform was then rebuilt with Next.js, Prisma, and Turso, with separate public portal and internal CMS.",
+          tools: "Next.js 16, React 19, TypeScript, Tailwind CSS, Prisma, Turso",
+          hasil: "Live as the official site at perisaiumi.web.id. The public repository holds the earlier Laravel version.",
+          liveUrl: "https://perisaiumi.web.id",
+          repoUrl: "https://github.com/Justrifkyy/PerisaiUMI-Profile"
+        }
       },
       {
-        id: "fashion-sale-system",
+        id: "sempat",
         number: "02",
-        title: "Mandiri Global — Fashion Sale System",
-        description: "Single-store fashion apparel e-commerce platform (Mandiri Global) featuring variant-level inventory, 15-minute reservation timer, Midtrans payment gateway, and Biteship courier shipping.",
-        thumbnail: "/images/projecte-commerce.png",
-        status: "LIVE",
+        title: "SEMPAT — Student Activity Scheduling & Monitoring",
+        description: "Microservices web app for event scheduling and invitations, with WhatsApp and email notifications through RabbitMQ.",
+        thumbnail: "/images/projects/sempat.webp",
+        status: "PUBLIC REPO",
         category: "web",
-        tags: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "Midtrans Payment"],
+        tags: [
+          "Next.js 15",
+          "Node.js",
+          "Express",
+          "MySQL",
+          "RabbitMQ",
+          "Microservices"
+        ],
         rotation: "1.2deg",
         caseStudy: {
-          masalah: "Retail fashion store Mandiri Global needed a dedicated digital storefront to automate orders, manage variant-level stock (size & color) in real time, prevent unfulfilled dead stock with a 15-minute payment window, and automate payment verification.",
-          peran: "Fullstack Web Developer — architected end-to-end e-commerce flow, designed relational PostgreSQL schemas with Prisma ORM, integrated Midtrans Snap payment webhooks, and built responsive shopping UI.",
-          proses: "Engineered application using Next.js App Router and TypeScript, implemented atomic inventory locking with a 15-minute countdown, integrated secure Midtrans payment webhooks, connected Biteship courier shipping rates, and designed admin catalog management.",
-          tools: "Next.js, TypeScript, Tailwind CSS, Prisma ORM, PostgreSQL, Midtrans Payment, Biteship API",
-          hasil: "Production live e-commerce platform with automated order reconciliation, elimination of inventory overselling, and a friction-free checkout experience.",
-          liveUrl: "https://fashion-sale-system.vercel.app/",
-          repoUrl: "https://github.com/Justrifkyy/fashionSale-System",
-        },
+          masalah: "Sending invitations and reminders to many participants at once can slow the app down and hit third-party rate limits.",
+          peran: "Wrote all the application code within a campus research team.",
+          proses: "Split auth, schedule, attendance, and notification into separate services. Delivery is delegated to a RabbitMQ queue, chunked, and throttled with prefetch to stay under rate limits.",
+          tools: "Next.js 15, Node.js, Express, MySQL, RabbitMQ, WhatsApp Cloud API, JWT",
+          hasil: "Delivered 100% of 1,011 WhatsApp messages in a controlled test, at about 17 per second. Copyright registered with Indonesia's Ministry of Law (No. 001032575).",
+          repoUrl: "https://github.com/Justrifkyy/event-scheduler-microservices"
+        }
       },
       {
-        id: "prompt-verse",
+        id: "fashion-sale",
         number: "03",
-        title: "PromptVerse AI Studio",
-        description: "Split-screen developer playground for testing, evaluation, and token streaming orchestration across multiple LLMs.",
-        thumbnail: "/images/project-aistudio.jpg",
+        title: "Mandiri Global — Fashion Storefront",
+        description: "Neo-brutalist single-store fashion storefront with a product catalog and an admin panel interface.",
+        thumbnail: "/images/projects/fashion-sale.webp",
         status: "WIP",
         category: "web",
-        tags: ["Next.js", "AI SDK", "Monaco Editor", "PostgreSQL", "Tailwind"],
+        tags: [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS"
+        ],
         rotation: "-0.8deg",
         caseStudy: {
-          masalah: "AI engineers struggled to benchmark prompt completions side-by-side with live token cost telemetry.",
-          peran: "Fullstack Developer — designed token streaming backend architecture and responsive split-screen code workspace.",
-          proses: "Integrated Vercel AI SDK with Monaco Code Editor, parallel multi-model streaming, and interactive markdown rendering.",
-          tools: "Next.js 16, Vercel AI SDK, TypeScript, Monaco Editor, Tailwind CSS",
-          hasil: "Adopted by 350+ beta developers with an average 4.9/5 satisfaction rating for prompt engineering workflows.",
-          liveUrl: "https://promptverse.dev",
-          repoUrl: "https://github.com/Justrifkyy/promptverse-ide",
-        },
+          masalah: "A fashion store needed a storefront with a strong visual identity and an easy catalog, plus a panel to manage products and orders.",
+          peran: "Fullstack Developer.",
+          proses: "Built the shopping pages and admin interface for products, categories, orders, and content, keeping order-total logic separate from the UI.",
+          tools: "Next.js 16, React 19, TypeScript, Tailwind CSS",
+          hasil: "The storefront demo is online. Midtrans payments and Biteship shipping rates are planned next.",
+          liveUrl: "https://fashion-sale-system.vercel.app",
+          repoUrl: "https://github.com/Justrifkyy/fashionSale-System"
+        }
       },
-
-      // ==========================================
-      // SECTION 2: MOBILE APPS (ANDROID / FLUTTER) (3 DISPLAY)
-      // ==========================================
       {
-        id: "agroscan-mobile",
+        id: "manga-transactions",
         number: "04",
-        title: "AgroScan Mobile — AI Plant Disease Detector",
-        description: "Intelligent Android mobile app built with Flutter for early crop leaf disease diagnosis via camera and on-device offline machine learning models.",
-        thumbnail: "/images/project-flutter.jpg",
-        status: "LIVE",
-        category: "mobile",
-        tags: ["Flutter", "Dart", "Android", "TensorFlow Lite", "SQLite Offline"],
-        rotation: "-1.2deg",
+        title: "Manga' Travel Transaction System",
+        description: "Back-office app for tracking travel agent balances, importing Excel/CSV reports, and printing receipts.",
+        thumbnail: "/images/projects/manga-transactions.webp",
+        status: "PUBLIC REPO",
+        category: "web",
+        tags: [
+          "Next.js 16",
+          "TypeScript",
+          "Prisma",
+          "MySQL",
+          "Zod",
+          "Vitest"
+        ],
+        rotation: "1deg",
         caseStudy: {
-          masalah: "Farmers in remote agricultural zones could not diagnose crop leaf diseases promptly due to unreliable field internet connections.",
-          peran: "Mobile Software Engineer — built Flutter architecture, on-device machine learning inference pipeline, and offline-first data sync.",
-          proses: "Integrated TensorFlow Lite for zero-latency on-device inference, background synchronization when connectivity returns, and 60 FPS UI rendering.",
-          tools: "Flutter 3, Dart, TensorFlow Lite, SQLite Offline-First, Bloc State Management, Camera API",
-          hasil: "94.2% diagnostic precision under 0.4 seconds completely offline, validated in field trials across 3 farming cooperatives.",
-          liveUrl: "https://github.com/Justrifkyy",
-          repoUrl: "https://github.com/Justrifkyy/agroscan-mobile",
-        },
+          masalah: "Balance movements, transactions tied to one order, and receipt printing had to live in one place with exact money math.",
+          peran: "Fullstack Developer.",
+          proses: "Money is handled as BigInt to avoid rounding errors. Backdated entries trigger an atomic balance recalculation, and imports use SHA-256 hashes to prevent duplicates.",
+          tools: "Next.js 16, React 19, TypeScript, Tailwind CSS, Prisma, MySQL, Zod, Vitest",
+          hasil: "Includes multi-criteria filters, admin and agent access, audit logs, and 58mm, 80mm, and A4 receipts. Domain logic is tested with Vitest.",
+          repoUrl: "https://github.com/Justrifkyy/mangaTravelInvoice-System"
+        }
       },
       {
-        id: "karsapay-mobile",
+        id: "arjuna",
         number: "05",
-        title: "KarsaPay Mobile — Digital Wallet & QRIS Android",
-        description: "Android-based digital wallet & merchant ledger app with instant QRIS scanner, biometric authentication, and real-time transaction audit.",
-        thumbnail: "/images/project-karsapay.jpg",
+        title: "ARJUNA — Transport Sanitation Screening",
+        description: "Mobile and web system for ship and aircraft sanitation inspections at the Makassar health quarantine office, Ministry of Health.",
+        thumbnail: "/images/projects/arjuna.webp",
         status: "LIVE",
         category: "mobile",
-        tags: ["Flutter", "Dart", "Android", "QRIS Scanner", "Bloc", "Local Auth"],
-        rotation: "1deg",
-        caseStudy: {
-          masalah: "Local micro-merchants required a lightweight, snappy mobile wallet that runs smoothly on entry-level Android devices with instant QRIS support.",
-          peran: "Mobile Developer — designed high-contrast neo-brutalist UI/UX, Bloc state management, and camera barcode/QRIS scanning pipeline.",
-          proses: "Engineered ultra-fast QR decoding, secure local credential storage with Flutter Secure Storage, fingerprint biometric auth, and instant mutation logs.",
-          tools: "Flutter 3, Dart, Mobile Scanner, Bloc State Management, Secure Storage, Biometric API",
-          hasil: "QRIS scan speed under 200ms, lightweight APK (<18 MB), and clean intuitive interface for non-technical small business owners.",
-          liveUrl: "https://github.com/Justrifkyy",
-          repoUrl: "https://github.com/Justrifkyy/karsapay-mobile",
-        },
-      },
-      {
-        id: "yukngaji-android",
-        number: "06",
-        title: "YukNgaji Android — Al-Quran & Daily Habit Tracker",
-        description: "Distraction-free offline Android Al-Quran app, daily reading streak tracker, audio recitations, and local prayer time calculation.",
-        thumbnail: "/images/project-yukngaji.jpg",
-        status: "OPEN SOURCE",
-        category: "mobile",
-        tags: ["Flutter", "Dart", "Android", "Hive DB", "Audio Player", "Clean Arch"],
-        rotation: "-0.8deg",
-        caseStudy: {
-          masalah: "Many Islamic mobile apps are bogged down by intrusive popup ads, battery drain, and inability to read offline.",
-          peran: "Mobile Software Engineer — built Clean Architecture, low-latency audio recitation streaming, and offline 30-Juz database.",
-          proses: "Utilized Hive NoSQL database for instant 0ms verse loading, background audio caching, device-coordinate prayer time math, and daily reading streaks.",
-          tools: "Flutter, Dart, Hive Local Database, Just Audio, Geolocation, Clean Architecture",
-          hasil: "100% ad-free experience, RAM usage strictly under 65MB, and ultra-smooth scrolling on all Android phones.",
-          liveUrl: "https://github.com/Justrifkyy",
-          repoUrl: "https://github.com/Justrifkyy/yukngaji-android",
-        },
-      },
-
-      // ==========================================
-      // SECTION 3: MULTI-PLATFORM (3 DISPLAY)
-      // ==========================================
-      {
-        id: "fleettrack-pro",
-        number: "07",
-        title: "FleetTrack Pro — Cross-Platform Logistics System",
-        description: "Integrated real-time logistics tracking system with Web Operations Dashboard and Android Mobile Driver App via low-latency GPS telemetry.",
-        thumbnail: "/images/project-multiplatform.jpg",
-        status: "LIVE",
-        category: "multiplatform",
-        tags: ["Multi-Platform", "Flutter Android", "Next.js 16", "Go Backend", "WebSockets"],
+        tags: [
+          "Flutter",
+          "Riverpod",
+          "Next.js 16",
+          "TypeScript",
+          "Firebase",
+          "Cloudflare R2"
+        ],
         rotation: "-1.2deg",
         caseStudy: {
-          masalah: "A regional freight company faced severe communication and routing bottlenecks between dispatch managers and field drivers.",
-          peran: "Fullstack & Multi-Platform Engineer — architected Go microservices backend, web management dashboard, and Android driver app.",
-          proses: "Implemented WebSocket telemetry streaming, battery-conservative background geo-tracking on Android, and Mapbox GL vector route visualization on Web.",
-          tools: "Next.js 16, Flutter (Android), Go (Golang), WebSockets, PostgreSQL, Mapbox GL",
-          hasil: "Decreased route deviation by 35% and slashed vehicle fuel expenditure by 18% month-over-month.",
-          liveUrl: "https://github.com/Justrifkyy",
-          repoUrl: "https://github.com/Justrifkyy/fleettrack-pro",
-        },
+          masalah: "Sanitation inspections involve declarations, field evidence, officer verification, and official documents that need to connect in one flow.",
+          peran: "Sole developer of the mobile app, web portal, and API.",
+          proses: "Checklists are read from the database, so forms can change without an app release. Photos carry GPS data, signatures are PIN-verified, and private media is served through presigned URLs.",
+          tools: "Flutter, Riverpod, Next.js 16, TypeScript, Firebase, Cloudflare R2",
+          hasil: "A complete flow from declaration to PDF document, with 4 access roles, versioned templates, CSV/XLSX/PDF exports, and audit logs.",
+          liveUrl: "https://bbkk-sanitation-system.vercel.app",
+          repoUrl: "https://github.com/Justrifkyy/BBKKSanitation-System"
+        }
       },
       {
-        id: "makassar-creative-hub",
-        number: "08",
-        title: "Makassar Creative Hub — Open Directory & Event Portal",
-        description: "Interactive directory and collaborative calendar connecting creative workers, developers, and tech communities across Eastern Indonesia.",
-        thumbnail: "/images/project-makassarhub.jpg",
-        status: "OPEN SOURCE",
-        category: "multiplatform",
-        tags: ["Multi-Platform", "Next.js 16", "Flutter Android", "Supabase", "Open Source"],
-        rotation: "1deg",
+        id: "runway-finance",
+        number: "06",
+        title: "Runway Finance — Money App for Freelancers",
+        description: "Android app that answers one question: how many days can I last on the money I have now?",
+        thumbnail: "/images/projects/runway-finance.webp",
+        status: "PUBLIC REPO",
+        category: "mobile",
+        tags: [
+          "Flutter",
+          "Dart",
+          "Android",
+          "Riverpod",
+          "Drift",
+          "SQLite"
+        ],
+        rotation: "1.2deg",
         caseStudy: {
-          masalah: "Tech meetups and creative event details were scattered across social media without a persistent archive or centralized registration.",
-          peran: "Lead Maintainer & Software Engineer — initiated the open-source project, designed brand assets, and built the web portal and mobile companion app.",
-          proses: "Built Supabase authentication, crowdsourced schedule moderation, calendar synchronization, and automated push reminders.",
-          tools: "Next.js App Router, Flutter Android, Supabase Auth & DB, Tailwind CSS v4, Lucide Icons",
-          hasil: "Facilitated 40+ grassroots community gatherings in 2024, connecting over 1,200 active creatives.",
-          liveUrl: "https://github.com/Justrifkyy",
-          repoUrl: "https://github.com/Justrifkyy/makassar-creative-hub",
-        },
+          masalah: "People with irregular income struggle with finance apps built around a monthly salary.",
+          peran: "Mobile Developer.",
+          proses: "Business logic is pure Dart, separate from the UI. Balances are always derived from the transaction ledger, and data is stored locally with Drift (SQLite).",
+          tools: "Flutter, Dart, Riverpod, Drift, SQLite, Google Drive API",
+          hasil: "Runway calculation, budget envelopes, a next-month buffer, and no-spend streaks, with backup to the user's own Google Drive. The image shows sample data.",
+          repoUrl: "https://github.com/Justrifkyy/FinanceManajement-System"
+        }
       },
       {
-        id: "devpulse-multiplatform",
-        number: "09",
-        title: "DevPulse — Desktop & Mobile System Monitor",
-        description: "Real-time system health, Docker container, and API metric monitor running on Flutter Desktop (Windows/Linux) and Flutter Android.",
-        thumbnail: "/images/project-devpulse.jpg",
+        id: "shallot-expert",
+        number: "07",
+        title: "Shallot Disease Expert System",
+        description: "Web expert system for diagnosing shallot leaf diseases with Forward Chaining and Certainty Factor.",
+        thumbnail: "/images/projects/shallot-expert.webp",
         status: "LIVE",
-        category: "multiplatform",
-        tags: ["Multi-Platform", "Flutter Desktop", "Flutter Android", "Rust Core", "WebSockets"],
+        category: "expert",
+        tags: [
+          "Laravel 12",
+          "PHP",
+          "MySQL",
+          "Forward Chaining",
+          "Certainty Factor"
+        ],
         rotation: "-0.8deg",
         caseStudy: {
-          masalah: "Developers and sysadmins waste time toggling multiple SSH terminal sessions to check CPU, RAM, Docker containers, and server latency.",
-          peran: "Multi-Platform Software Engineer — engineered a unified cross-platform system monitor for Windows desktop and Android mobile from a single Flutter codebase.",
-          proses: "Integrated encrypted WebSocket telemetry streams, reactive performance charts, and threshold-based push alerts for server downtime.",
-          tools: "Flutter 3 (Desktop & Mobile), Dart, Rust Telemetry Agent, WebSockets, Secure Channels",
-          hasil: "Unified single codebase for Desktop & Mobile, low memory footprint (<40MB in background), and metric latency <50ms.",
-          liveUrl: "https://github.com/Justrifkyy",
-          repoUrl: "https://github.com/Justrifkyy/devpulse-monitor",
-        },
+          masalah: "Shallot leaf disease symptoms often look alike, making early identification hard for farmers.",
+          peran: "Fullstack Developer.",
+          proses: "Forward Chaining matches symptoms to expert rules, then Certainty Factor computes confidence from expert weights and user answers.",
+          tools: "Laravel 12, PHP, MySQL, Forward Chaining, Certainty Factor",
+          hasil: "Covers 6 diseases, 13 symptoms, and 107 rules. Farmers can consult without logging in, and admins manage the knowledge base from a panel.",
+          liveUrl: "https://shallot-expert-system.vercel.app",
+          repoUrl: "https://github.com/Justrifkyy/shallotExpert-system"
+        }
       },
+      {
+        id: "mango-expert",
+        number: "08",
+        title: "Harum Manis Mango Disease Expert System",
+        description: "Web expert system for diagnosing Harum Manis mango diseases with Forward Chaining and Naive Bayes.",
+        thumbnail: "/images/projects/mango-expert.webp",
+        status: "LIVE",
+        category: "expert",
+        tags: [
+          "Laravel 12",
+          "PHP",
+          "MySQL",
+          "Forward Chaining",
+          "Naive Bayes"
+        ],
+        rotation: "1deg",
+        caseStudy: {
+          masalah: "Farmers need a quick way to recognize mango diseases from symptoms visible in the orchard.",
+          peran: "Fullstack Developer.",
+          proses: "Users match symptom photos through a guided Q&A. Forward Chaining walks the rules, then Naive Bayes computes the probability of each disease.",
+          tools: "Laravel 12, PHP, MySQL, Forward Chaining, Naive Bayes",
+          hasil: "Walks through 85 rules, is open without login, and includes an admin panel for diseases, symptoms, rules, and probabilities.",
+          liveUrl: "https://mango-disease-diagnosis-system.vercel.app",
+          repoUrl: "https://github.com/Justrifkyy/mangoDiseaseDiagnosis-System"
+        }
+      }
     ],
   },
 
@@ -1155,44 +1342,51 @@ export const portfolioDataEn: PortfolioData = {
         title: "WEB & BACKEND",
         color: "primary",
         items: [
-          "Next.js 16 (App Router)",
-          "React 19",
+          "Next.js",
+          "React",
           "TypeScript",
-          "Tailwind CSS v4",
-          "Node.js & Express",
-          "PostgreSQL & Prisma ORM",
-          "RESTful APIs",
-          "WebSockets & Realtime",
-          "Web Performance & SEO",
-        ],
+          "Tailwind CSS",
+          "Node.js",
+          "Express",
+          "PHP",
+          "Laravel",
+          "REST APIs",
+          "WebSockets"
+        ]
       },
       {
-        title: "MOBILE (ANDROID)",
+        title: "MOBILE & DATABASES",
         color: "accentPink",
         items: [
-          "Flutter & Dart",
-          "Android App Development",
-          "Offline-First & SQLite",
-          "State Management (Bloc / Provider)",
-          "REST API Integration",
-          "Local Auth & QR Scanner",
-          "Responsive Mobile UI/UX",
-        ],
+          "Flutter",
+          "Dart",
+          "Android",
+          "PostgreSQL",
+          "MySQL",
+          "SQLite",
+          "Turso",
+          "Firebase Firestore",
+          "Prisma ORM"
+        ]
       },
       {
-        title: "MULTI-PLATFORM & TOOLS",
+        title: "ARCHITECTURE & TOOLS",
         color: "accentBlue",
         items: [
-          "Cross-Platform System Architecture",
-          "Git & GitHub Actions CI/CD",
-          "Docker Containers",
-          "Turso & Cloud Databases",
-          "Clean Architecture",
-          "Linux Shell & Troubleshooting",
-          "Figma & UI Prototyping",
-          "REST & WebSocket APIs",
-        ],
-      },
+          "Microservices",
+          "Event-Driven Architecture",
+          "Message Queues",
+          "Serverless APIs",
+          "RBAC",
+          "Monorepo",
+          "Git",
+          "GitHub Actions",
+          "Docker",
+          "RabbitMQ",
+          "Linux",
+          "Figma"
+        ]
+      }
     ],
   },
 
@@ -1201,151 +1395,268 @@ export const portfolioDataEn: PortfolioData = {
     workLabel: "WORK & EXPERIENCE",
     educationLabel: "FORMAL EDUCATION",
     allLabel: "ALL",
-    statusBadge: "STATUS • ACTIVE UNDERGRADUATE",
-    statusTitle: "Competencies & Engineering Readiness",
+    statusBadge: "STATUS • ACTIVE STUDENT",
+    statusTitle: "Open to Collaboration",
     statusOrg: "Universitas Muslim Indonesia (UMI)",
-    statusSummary: "Specializing in Software Engineering, scalable Web & Android applications, Clean Architecture, and ready for collaborative engineering roles.",
-    statusTags: ["Clean Architecture", "Code Review", "Mentoring", "Problem Solving"],
+    statusSummary: "Available for freelance projects and full-time roles in web, mobile, and backend development.",
+    statusTags: ["Next.js","Laravel","Flutter","TypeScript"],
     items: [
       {
+        period: "MAR 2026 — PRESENT",
+        title: "Head of Research and Technology Department",
+        org: "UKM PERISAI UMI",
+        summary: "Lead the department's programs and technology initiatives. Previously Expert Staff from March 2025: researched technology trends, ran knowledge-sharing sessions, and supported technical needs.",
+        tags: [
+          "Leadership",
+          "Next.js",
+          "Research"
+        ],
+        type: "work"
+      },
+      {
         period: "JUL 2026 — AUG 2026",
-        title: "Backend Developer — University Internship (KKP)",
+        title: "Backend Developer Intern",
         org: "Manga Travel",
-        summary: "Completed a 1-month intensive university internship (Kuliah Kerja Profesi) focused on backend development. Architected RESTful API endpoints, managed database workflows, and optimized travel booking service integrations.",
-        tags: ["PHP", "Laravel", "REST API", "MySQL"],
-        type: "work",
+        summary: "Designed REST API endpoints for travel booking services, and managed database workflows and booking service integrations.",
+        tags: [
+          "Laravel",
+          "REST API",
+          "MySQL"
+        ],
+        type: "work"
       },
       {
-        period: "DEC 2024 — PRESENT",
+        period: "JAN 2025 — PRESENT",
         title: "Computer Laboratory Assistant",
-        org: "Informatics Computer Laboratory — Universitas Muslim Indonesia (UMI)",
-        summary: "Facilitating student laboratory practicums across software programming, algorithms, and data structures. Assisting in code debugging, student assignment reviews, and computer lab server maintenance.",
-        tags: ["Java", "Linux", "Troubleshooting", "Clean Architecture"],
-        type: "work",
-      },
-      {
-        period: "2023 — PRESENT (2026)",
-        title: "B.Sc. Informatics Engineering (7th Sem)",
-        org: "Universitas Muslim Indonesia (UMI)",
-        summary: "Focusing on Software Engineering, data structures, and application development. Built the research platform InformationPerisai-System for UKM PERISAI UMI along with various Web and Android mobile systems.",
-        tags: ["Next.js", "Flutter", "Android", "TypeScript"],
-        type: "education",
+        org: "Universitas Muslim Indonesia",
+        summary: "Support lab sessions in programming, computer networking, and hardware configuration. Help students debug code, review assignments, and prepare lab computers.",
+        tags: [
+          "Programming",
+          "Networking",
+          "Troubleshooting"
+        ],
+        type: "work"
       },
       {
         period: "2022",
-        title: "IT Support & Field Work Practice (PKL)",
+        title: "IT Support Intern",
         org: "MD Komputer Maros",
-        summary: "Handled computer hardware & software troubleshooting, operating system installation, PC assembly, local network configuration (LAN), and technical device support.",
-        tags: ["Hardware", "Linux", "Troubleshooting"],
-        type: "work",
+        summary: "Handled hardware and software troubleshooting, operating system installation, PC assembly, and LAN configuration.",
+        tags: [
+          "Hardware",
+          "LAN",
+          "Troubleshooting"
+        ],
+        type: "work"
+      },
+      {
+        period: "2023 — PRESENT",
+        title: "Bachelor's in Informatics Engineering",
+        org: "Universitas Muslim Indonesia",
+        summary: "Seventh semester, GPA 4.00/4.00, expected to graduate in April 2027. Thesis on static malware detection with a stacking ensemble and SHAP.",
+        tags: [
+          "Machine Learning",
+          "Software Engineering"
+        ],
+        type: "education"
       },
       {
         period: "2019 — 2022",
-        title: "Computer & Network Engineering (TKJ)",
+        title: "Computer and Network Engineering (TKJ)",
         org: "SMK Kebangsaan Indonesia Maros",
-        summary: "Learned computer networking and software fundamentals. Actively served as Programming Lab Assistant and IT Support for computer lab maintenance and student mentoring.",
-        tags: ["Networking", "Troubleshooting", "Basics"],
-        type: "education",
-      },
+        summary: "Studied the fundamentals of computer networking and programming.",
+        tags: [
+          "Networking",
+          "Troubleshooting"
+        ],
+        type: "education"
+      }
     ],
   },
 
+  achievements: {
+    heading: {
+      label: "05 / ACHIEVEMENTS",
+      text: "AWARDS & RESEARCH"
+    },
+    description: "Competitions, research papers, and registered copyrights. Click an image to see the original certificate.",
+    viewButton: "VIEW CERTIFICATE",
+    publicationsLabel: "PUBLICATIONS",
+    copyrightsLabel: "SOFTWARE COPYRIGHTS",
+    awards: [
+      {
+        id: "siif-gold-prize",
+        title: "Gold Prize & Special Prize",
+        event: "Seoul International Invention Fair 2024",
+        detail: "Candidate College, an AI-based mentoring service for overseas scholarships. Special Prize from the Korea Institute of Patent Information (team of 7).",
+        year: "2024",
+        image: "/images/certificates/siif-gold-prize.webp"
+      },
+      {
+        id: "iicro-third-place",
+        title: "3rd Place, Business Plan Competition",
+        event: "IICRO 2024 International Conference",
+        detail: "Held with International Islamic University Malaysia (team of 3).",
+        year: "2024",
+        image: "/images/certificates/iicro-third-place.webp"
+      },
+      {
+        id: "kmi-award-finalist",
+        title: "Finalist, KMI Award 2026",
+        event: "KMI Expo XVII",
+        detail: "Digital Business (Early Stage) category, for the Home Workers venture.",
+        year: "2026",
+        image: "/images/certificates/kmi-award-finalist.webp"
+      },
+      {
+        id: "business-fair-finalist",
+        title: "Finalist, Business Plan Competition",
+        event: "Business Fair 2024, Universitas Lampung",
+        detail: "For the OrgansLearn product (team of 3).",
+        year: "2024",
+        image: "/images/certificates/business-fair-finalist.webp"
+      },
+      {
+        id: "phac-harapan-1",
+        title: "Honorable Mention, Educational Video",
+        event: "Public Health Award Competition 2024",
+        detail: "Juara Harapan 1 in the Health Education Video category, at the ISMKMI national meeting (team of 4).",
+        year: "2024",
+        image: "/images/certificates/phac-harapan-1.webp"
+      },
+      {
+        id: "eiconcit-presenter",
+        title: "Conference Presenter",
+        event: "The 6th EIConCIT 2024",
+        detail: "East Indonesia Conference on Computer and Information Technology, Makassar.",
+        year: "2024",
+        image: "/images/certificates/eiconcit-presenter.webp"
+      }
+    ],
+    publications: [
+      {
+        title: "Event-Driven Architecture for Real-Time Notification Systems in Student Environments: A Performance and Scalability Study Using the WhatsApp API",
+        meta: "MATICS (Sinta 3), 18(1), 59–70, 2026",
+        note: "Belluano, P. L. L., Majid, A., Fuad, M. N., & Scania, M. R. S."
+      },
+      {
+        title: "Stacking Ensemble of Gradient Boosting and Deep Tabular Networks with SHAP-Based Explainability for Static Malware Detection on EMBER 2018",
+        meta: "Accepted, Jurnal Ilmiah Kursor, Trunojoyo University",
+        note: "First author (undergraduate thesis)"
+      }
+    ],
+    copyrights: [
+      {
+        title: "SEMPAT — Integrated Student Activity Scheduling and Monitoring System",
+        meta: "No. 001032575 • 2025",
+        note: "Registered with Indonesia's Ministry of Law"
+      },
+      {
+        title: "KananTojeng Songko Guru",
+        meta: "No. 000971984 • 2025",
+        note: "One of 6 co-creators"
+      }
+    ]
+  },
+
   certificates: {
-    heading: { label: "05 / CREDENTIALS", text: "CERTIFICATIONS & BADGES" },
-    description: "Accredited qualifications and verified professional certifications across Web, Mobile (Android), and Cloud Architecture. Click to inspect credential.",
+    heading: { label: "06 / CREDENTIALS", text: "CERTIFICATIONS & BADGES" },
+    description: "BNSP competency certificate and Dicoding courses in web, AI, and data. Dicoding certificates can be verified on the official site.",
     verifyButton: "OFFICIAL VERIFICATION",
     previewButton: "VIEW CERTIFICATE",
     items: [
       {
-        id: "cert-flutter",
-        title: "Building Multi-Platform Applications with Flutter",
-        issuer: "Dicoding Indonesia / Google Authorized",
-        year: "2024",
-        category: "Mobile",
-        credentialId: "DCD-FLUTTER-8921",
-        credentialUrl: "https://www.dicoding.com",
-        badgeColor: "accentPink",
-        image: "/images/cert-flutter.jpg",
-      },
-      {
-        id: "cert-frontend-expert",
-        title: "Becoming a Front-End Web Developer Expert",
-        issuer: "Dicoding Indonesia",
-        year: "2024",
+        id: "bnsp-junior-web-developer",
+        title: "Junior Web Developer",
+        issuer: "BNSP / LSP BPPTIK",
+        year: "2025",
         category: "Web",
-        credentialId: "DCD-FE-EXPERT-7142",
-        credentialUrl: "https://www.dicoding.com",
+        credentialId: "62010 2513 4 0010952 2025",
         badgeColor: "primary",
-        image: "/images/cert-frontend.jpg",
+        image: "/images/certificates/bnsp-junior-web-developer.webp"
       },
       {
-        id: "cert-bnsp",
-        title: "Certified Junior Web Developer",
-        issuer: "Badan Nasional Sertifikasi Profesi (BNSP)",
-        year: "2023",
-        category: "Software Eng",
-        credentialId: "BNSP-TIK-09218",
-        credentialUrl: "https://bnsp.go.id",
-        badgeColor: "accentBlue",
-        image: "/images/cert-bnsp.jpg",
-      },
-      {
-        id: "cert-aws",
-        title: "AWS Cloud Practitioner Essentials",
-        issuer: "Amazon Web Services (AWS)",
-        year: "2023",
-        category: "Cloud",
-        credentialId: "AWS-CP-883109",
-        credentialUrl: "https://aws.amazon.com",
-        badgeColor: "primary",
-        image: "/images/cert-aws.jpg",
-      },
-      {
-        id: "cert-solid",
-        title: "SOLID Principles & Clean Architecture",
-        issuer: "Dicoding Academy",
-        year: "2024",
-        category: "Architecture",
-        credentialId: "DCD-SOLID-5501",
-        credentialUrl: "https://www.dicoding.com",
+        id: "dicoding-llm",
+        title: "LLM-based Generative AI Development",
+        issuer: "Dicoding Indonesia",
+        year: "2026",
+        category: "AI",
+        credentialId: "L4PQ9OR47PO1",
+        credentialUrl: "https://www.dicoding.com/certificates/L4PQ9OR47PO1",
         badgeColor: "accentPink",
-        image: "/images/cert-solid.jpg",
+        image: "/images/certificates/dicoding-llm.webp"
       },
       {
-        id: "cert-android",
-        title: "Android Application Development Fundamentals",
-        issuer: "Google Developers / Dicoding",
-        year: "2023",
-        category: "Mobile",
-        credentialId: "DCD-ANDR-34018",
-        credentialUrl: "https://www.dicoding.com",
+        id: "dicoding-deep-learning",
+        title: "Deep Learning Fundamentals",
+        issuer: "Dicoding Indonesia",
+        year: "2026",
+        category: "AI",
+        credentialId: "JLX1VN0LGZ72",
+        credentialUrl: "https://www.dicoding.com/certificates/JLX1VN0LGZ72",
         badgeColor: "accentBlue",
-        image: "/images/cert-android.jpg",
+        image: "/images/certificates/dicoding-deep-learning.webp"
       },
+      {
+        id: "dicoding-python",
+        title: "Getting Started with Python",
+        issuer: "Dicoding Indonesia",
+        year: "2026",
+        category: "Python",
+        credentialId: "JMZVOYQNOXN9",
+        credentialUrl: "https://www.dicoding.com/certificates/JMZVOYQNOXN9",
+        badgeColor: "primary",
+        image: "/images/certificates/dicoding-python.webp"
+      },
+      {
+        id: "dicoding-data-science",
+        title: "Data Science Basics",
+        issuer: "Dicoding Indonesia",
+        year: "2026",
+        category: "Data",
+        credentialId: "JLX1VN0DGZ72",
+        credentialUrl: "https://www.dicoding.com/certificates/JLX1VN0DGZ72",
+        badgeColor: "accentPink",
+        image: "/images/certificates/dicoding-data-science.webp"
+      },
+      {
+        id: "dicoding-project-management",
+        title: "Project Management Basics",
+        issuer: "Dicoding Indonesia",
+        year: "2026",
+        category: "Management",
+        credentialId: "EYX4QD19JPDL",
+        credentialUrl: "https://www.dicoding.com/certificates/EYX4QD19JPDL",
+        badgeColor: "accentBlue",
+        image: "/images/certificates/dicoding-project-management.webp"
+      }
     ],
   },
 
   downloads: {
-    heading: { label: "06 / TAKEAWAY", text: "DOWNLOAD ASSETS" },
+    heading: {
+      label: "07 / TAKEAWAY",
+      text: "DOWNLOAD CV"
+    },
     items: [
       {
-        title: "CV (ATS)",
-        description: "Concise, internationally compliant, optimized for automated enterprise ATS screening systems.",
-        file: "/files/cv-rifky.pdf",
+        title: "CV IN ENGLISH",
+        description: "English version for international applications, ready for ATS screening.",
+        file: "/files/CV_Muhammad_Rifky_Saputra_Scania_EN.pdf",
         icon: "file-text",
         color: "primary",
-        button: "DOWNLOAD CV",
+        button: "DOWNLOAD CV (EN)"
       },
       {
-        title: "PORTFOLIO PDF",
-        description: "Curated showcase of top works, system architectures, and deep case studies in one comprehensive document.",
-        file: "/files/portfolio-rifky.pdf",
-        icon: "folder",
+        title: "CV IN INDONESIAN",
+        description: "Full version in Indonesian, ready for ATS screening.",
+        file: "/files/CV_Muhammad_Rifky_Saputra_Scania_ID.pdf",
+        icon: "file-text",
         color: "accentPink",
-        button: "DOWNLOAD PORTFOLIO",
-      },
+        button: "DOWNLOAD CV (ID)"
+      }
     ],
-    note: "CV and tailored portfolio documents are available directly via email upon request.",
+    note: "Need anything else? Reach me by email below."
   },
 
   contact: {
@@ -1370,6 +1681,7 @@ export const portfolioDataEn: PortfolioData = {
       successTitle: "★ MESSAGE SENT SUCCESSFULLY! ★",
       successMessage: "Thank you! I will get back to you as soon as possible.",
       resetButton: "SEND ANOTHER MESSAGE",
+      draftNotice: "Your message was not sent automatically. A draft is ready in your email app, just press send. If it did not open, use the button below or copy my email address.",
       mailtoFallback: "OR OPEN DRAFT IN GMAIL / EMAIL APP",
     },
     directLabel: "REACH OUT DIRECTLY VIA EMAIL:",

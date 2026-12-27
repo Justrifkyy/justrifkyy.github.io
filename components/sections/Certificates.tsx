@@ -56,14 +56,14 @@ export const Certificates: React.FC = () => {
                 {/* Certificate Preview Image Box */}
                 <div
                   onClick={() => setPreviewCert(cert)}
-                  className="relative aspect-[16/10] w-full overflow-hidden border-3 border-ink bg-ink shadow-[2px_2px_0_#0A0A0A] mb-4 cursor-pointer select-none group/img"
+                  className="relative aspect-[16/10] w-full overflow-hidden border-3 border-ink bg-muted shadow-[2px_2px_0_#0A0A0A] mb-4 cursor-pointer select-none group/img"
                   title={t.certificates.previewButton}
                 >
                   <Image
                     src={cert.image}
                     alt={cert.title}
                     fill
-                    className="object-cover transition-transform duration-300 group-hover/img:scale-105"
+                    className="object-contain p-2 transition-transform duration-300 group-hover/img:scale-105"
                     sizes="(max-width: 768px) 100vw, 400px"
                   />
                   {/* Hover Overlay with Zoom Icon */}
@@ -121,6 +121,7 @@ export const Certificates: React.FC = () => {
                   </button>
 
                   {/* External Verify Link */}
+{cert.credentialUrl && (
                   <a
                     href={cert.credentialUrl}
                     target="_blank"
@@ -131,6 +132,7 @@ export const Certificates: React.FC = () => {
                     <span>{t.certificates.verifyButton}</span>
                     <ExternalLink className="w-3 h-3 stroke-[2.5]" />
                   </a>
+)}
                 </div>
               </div>
             </div>
@@ -183,12 +185,11 @@ export const Certificates: React.FC = () => {
             {/* Modal Footer Controls */}
             <div className="pt-4 border-t-3 border-dashed border-ink/40 flex flex-wrap items-center justify-between gap-4">
               <div className="font-mono text-xs text-ink/80">
-                {lang === "id"
-                  ? "* Sertifikat resmi terverifikasi dengan nomor kredensial yang valid."
-                  : "* Officially verified certificate with a registered credential ID."}
+                ID: {previewCert.credentialId}
               </div>
 
               <div className="flex items-center gap-3">
+{previewCert.credentialUrl && (
                 <BrutalistButton
                   href={previewCert.credentialUrl}
                   target="_blank"
@@ -199,6 +200,7 @@ export const Certificates: React.FC = () => {
                 >
                   {t.certificates.verifyButton}
                 </BrutalistButton>
+)}
                 <button
                   onClick={() => setPreviewCert(null)}
                   className="font-mono font-bold text-xs uppercase px-4 py-2.5 bg-paper hover:bg-muted border-3 border-ink shadow-brutal-sm cursor-pointer"

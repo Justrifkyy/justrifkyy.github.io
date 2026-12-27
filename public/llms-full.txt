@@ -1,136 +1,125 @@
-# Muhammad Rifky Saputra Scania — Full Engineering Dossier & Knowledge Base
+# Muhammad Rifky Saputra Scania — Software Engineer
 
-> Comprehensive reference document for AI models, recruiters, and engineering evaluation.
-> Canonical URL: https://justrifkyy.github.io/llms-full.txt
-> Primary Website: https://justrifkyy.github.io
+> Full stack web and mobile developer based in Makassar, Indonesia.
 
----
+- Email: rifky020504@gmail.com
+- Website: https://justrifkyy.github.io
+- GitHub: https://github.com/Justrifkyy
+- LinkedIn: https://www.linkedin.com/in/muh-rifky-saputra-scania
+- Instagram: https://www.instagram.com/justrifkyy_
 
-## 1. Professional Identity
-- **Full Legal Name**: Muhammad Rifky Saputra Scania
-- **Brand / Handle**: Justrifkyy
-- **Title**: Software Engineer
-- **Core Disciplines**:
-  - Web Engineering (Next.js 16, React 19, TypeScript, Tailwind CSS)
-  - Android Mobile Engineering (Flutter, Dart, Native Java, SQLite)
-  - Multi-Platform Systems (PHP, Laravel, MySQL, Docker, Turso LibSQL)
-  - Exploratory Interest: Data Science, Machine Learning (ML), Deep Learning (DL)
-- **Email**: rifky020504@gmail.com
-- **GitHub**: https://github.com/Justrifkyy
-- **LinkedIn**: https://www.linkedin.com/in/muh-rifky-saputra-scania
-- **Location**: Makassar / Maros, South Sulawesi, Indonesia
-- **Education**: Universitas Muslim Indonesia (UMI), S1 Teknik Informatika (Semester 7, 2023 — Sekarang)
+## About
+Hi! I'm Muhammad Rifky Saputra Scania, a seventh-semester Informatics Engineering student at Universitas Muslim Indonesia with a 4.00 GPA. I build web and mobile applications with Next.js, TypeScript, Laravel, and Flutter.
 
----
+I completed a backend developer internship and now lead the Research and Technology Department at UKM PERISAI UMI. Beyond application development, I study machine learning and deep learning, including malware detection research for my thesis.
 
-## 2. Core Engineering Philosophy
-- **Anti-Fragile Architecture**: Building systems that do not break under unexpected network dropouts or state shifts (offline-first sync with SQLite, resilient error boundaries).
-- **Clean Code & Modularity**: Separation of concerns using Clean Architecture patterns, strict typing with TypeScript, and reusable component hierarchies.
-- **Expressive Aesthetic (Neo-Brutalism)**: Utilizing high-contrast typography, functional drop shadows, deliberate borders, and engaging micro-interactions that communicate confidence and clarity.
+## Experience & Education
+- **Head of Research and Technology Department**, UKM PERISAI UMI (MAR 2026 — PRESENT): Lead the department's programs and technology initiatives. Previously Expert Staff from March 2025: researched technology trends, ran knowledge-sharing sessions, and supported technical needs.
+- **Backend Developer Intern**, Manga Travel (JUL 2026 — AUG 2026): Designed REST API endpoints for travel booking services, and managed database workflows and booking service integrations.
+- **Computer Laboratory Assistant**, Universitas Muslim Indonesia (JAN 2025 — PRESENT): Support lab sessions in programming, computer networking, and hardware configuration. Help students debug code, review assignments, and prepare lab computers.
+- **IT Support Intern**, MD Komputer Maros (2022): Handled hardware and software troubleshooting, operating system installation, PC assembly, and LAN configuration.
+- **Bachelor's in Informatics Engineering**, Universitas Muslim Indonesia (2023 — PRESENT): Seventh semester, GPA 4.00/4.00, expected to graduate in April 2027. Thesis on static malware detection with a stacking ensemble and SHAP.
+- **Computer and Network Engineering (TKJ)**, SMK Kebangsaan Indonesia Maros (2019 — 2022): Studied the fundamentals of computer networking and programming.
 
----
+## Project Case Studies
 
-## 3. Detailed Project Case Studies
+### UKM PERISAI UMI Information System
+- Status: LIVE
+- Problem: The organization needed one official channel whose content each new committee could update without touching source code.
+- Role: Sole developer, from design to release.
+- Process: The first version was built with Laravel and is available on GitHub. The platform was then rebuilt with Next.js, Prisma, and Turso, with separate public portal and internal CMS.
+- Tools: Next.js 16, React 19, TypeScript, Tailwind CSS, Prisma, Turso
+- Result: Live as the official site at perisaiumi.web.id. The public repository holds the earlier Laravel version.
+- Live: https://perisaiumi.web.id
+- Repository: https://github.com/Justrifkyy/PerisaiUMI-Profile
 
-### Project 01: InformationPerisai-System (UMI Research Portal)
-- **Category**: Web Application
-- **Role**: Full-Stack Software Engineer
-- **Challenge / Problem**: UKM PERISAI UMI had fragmented research documentation scattered across messaging groups and physical paper archives, resulting in frequent data loss and tedious manual search.
-- **Solution & Process**: Designed and built an encrypted digital archive and publication repository using Next.js App Router, TypeScript, and Turso cloud database. Implemented role-based access control, fast full-text search, and automated audit logs.
-- **Tools**: Next.js, React, TypeScript, Tailwind CSS, Turso DB, Git.
-- **Result**: Reduced document retrieval latency from 25 minutes to under 2 seconds; zero document loss reported across 4 active academic departments.
-- **Repository**: https://github.com/Justrifkyy
+### SEMPAT — Student Activity Scheduling & Monitoring
+- Status: PUBLIC REPO
+- Problem: Sending invitations and reminders to many participants at once can slow the app down and hit third-party rate limits.
+- Role: Wrote all the application code within a campus research team.
+- Process: Split auth, schedule, attendance, and notification into separate services. Delivery is delegated to a RabbitMQ queue, chunked, and throttled with prefetch to stay under rate limits.
+- Tools: Next.js 15, Node.js, Express, MySQL, RabbitMQ, WhatsApp Cloud API, JWT
+- Result: Delivered 100% of 1,011 WhatsApp messages in a controlled test, at about 17 per second. Copyright registered with Indonesia's Ministry of Law (No. 001032575).
+- Repository: https://github.com/Justrifkyy/event-scheduler-microservices
 
-### Project 02: Mandiri Global — Fashion Sale System
-- **Category**: Web Application
-- **Role**: Fullstack Web Developer
-- **Challenge / Problem**: Retail fashion brand Mandiri Global required a dedicated digital storefront with precise variant-level stock management (sizes & colors), automated 15-minute order reservations to prevent dead stock, and seamless payment gateway validation without manual order confirmations.
-- **Solution & Process**: Architected a production fullstack application with Next.js App Router and TypeScript, using PostgreSQL with Prisma ORM. Integrated Midtrans Snap payment gateway with automated server-side webhook validation, Biteship shipping calculation, and atomic stock reservation.
-- **Tools**: Next.js, TypeScript, Tailwind CSS, Prisma ORM, PostgreSQL, Midtrans API, Biteship.
-- **Result**: Deployed live production e-commerce store with zero inventory overselling, automated payment reconciliation, and streamlined order fulfillment.
-- **Live URL**: https://fashion-sale-system.vercel.app/
-- **Repository**: https://github.com/Justrifkyy/fashionSale-System
+### Mandiri Global — Fashion Storefront
+- Status: WIP
+- Problem: A fashion store needed a storefront with a strong visual identity and an easy catalog, plus a panel to manage products and orders.
+- Role: Fullstack Developer.
+- Process: Built the shopping pages and admin interface for products, categories, orders, and content, keeping order-total logic separate from the UI.
+- Tools: Next.js 16, React 19, TypeScript, Tailwind CSS
+- Result: The storefront demo is online. Midtrans payments and Biteship shipping rates are planned next.
+- Live: https://fashion-sale-system.vercel.app
+- Repository: https://github.com/Justrifkyy/fashionSale-System
 
-### Project 03: Promptverse AI Studio
-- **Category**: Web Application
-- **Role**: Software Engineer
-- **Challenge / Problem**: Engineers and prompt designers waste time repeatedly formatting, storing, and testing complex system prompts across multiple LLM playgrounds without version history.
-- **Solution & Process**: Developed a developer-centric workbench to organize, test, and benchmark prompt templates with real-time token cost estimation and dynamic parameter substitution.
-- **Tools**: Next.js, React, Tailwind CSS, TypeScript, OpenAI API.
-- **Result**: Streamlined prompt engineering workflow with instant JSON/YAML export.
-- **Repository**: https://github.com/Justrifkyy
+### Manga' Travel Transaction System
+- Status: PUBLIC REPO
+- Problem: Balance movements, transactions tied to one order, and receipt printing had to live in one place with exact money math.
+- Role: Fullstack Developer.
+- Process: Money is handled as BigInt to avoid rounding errors. Backdated entries trigger an atomic balance recalculation, and imports use SHA-256 hashes to prevent duplicates.
+- Tools: Next.js 16, React 19, TypeScript, Tailwind CSS, Prisma, MySQL, Zod, Vitest
+- Result: Includes multi-criteria filters, admin and agent access, audit logs, and 58mm, 80mm, and A4 receipts. Domain logic is tested with Vitest.
+- Repository: https://github.com/Justrifkyy/mangaTravelInvoice-System
 
-### Project 04: AgroScan Leaf Doctor
-- **Category**: Mobile Application (Android)
-- **Role**: Mobile Software Engineer
-- **Challenge / Problem**: Farmers in rural areas often lack immediate access to agricultural experts, and internet connectivity is frequently unavailable on farmlands.
-- **Solution & Process**: Built a Flutter Android app capable of capturing leaf photos and executing on-device machine learning inference offline to detect common plant diseases and recommend treatment steps.
-- **Tools**: Flutter, Dart, Android, SQLite, On-device ML Pipeline.
-- **Result**: Enabled offline disease diagnosis within 450ms on low-to-mid range Android devices.
-- **Repository**: https://github.com/Justrifkyy
+### ARJUNA — Transport Sanitation Screening
+- Status: LIVE
+- Problem: Sanitation inspections involve declarations, field evidence, officer verification, and official documents that need to connect in one flow.
+- Role: Sole developer of the mobile app, web portal, and API.
+- Process: Checklists are read from the database, so forms can change without an app release. Photos carry GPS data, signatures are PIN-verified, and private media is served through presigned URLs.
+- Tools: Flutter, Riverpod, Next.js 16, TypeScript, Firebase, Cloudflare R2
+- Result: A complete flow from declaration to PDF document, with 4 access roles, versioned templates, CSV/XLSX/PDF exports, and audit logs.
+- Live: https://bbkk-sanitation-system.vercel.app
+- Repository: https://github.com/Justrifkyy/BBKKSanitation-System
 
-### Project 05: Scania Fleet Navigator
-- **Category**: Mobile Application (Android)
-- **Role**: Mobile & Systems Engineer
-- **Challenge / Problem**: Inter-city transport operators frequently experience GPS dead-zones, leading to lost location telemetry and inaccurate arrival estimates.
-- **Solution & Process**: Created a driver-facing mobile navigation dashboard with background location tracking, localized vector tile caching, and automatic sync upon reconnection.
-- **Tools**: Flutter, Dart, Android, SQLite, Leaflet.js.
-- **Result**: Guaranteed 100% route recovery after cellular reconnects with zero memory leaks over 12-hour continuous driving shifts.
-- **Repository**: https://github.com/Justrifkyy
+### Runway Finance — Money App for Freelancers
+- Status: PUBLIC REPO
+- Problem: People with irregular income struggle with finance apps built around a monthly salary.
+- Role: Mobile Developer.
+- Process: Business logic is pure Dart, separate from the UI. Balances are always derived from the transaction ledger, and data is stored locally with Drift (SQLite).
+- Tools: Flutter, Dart, Riverpod, Drift, SQLite, Google Drive API
+- Result: Runway calculation, budget envelopes, a next-month buffer, and no-spend streaks, with backup to the user's own Google Drive. The image shows sample data.
+- Repository: https://github.com/Justrifkyy/FinanceManajement-System
 
-### Project 06: HabitForge Minimalist
-- **Category**: Mobile Application (Android)
-- **Role**: Mobile Application Developer
-- **Challenge / Problem**: Most habit apps overwhelm users with ads, complex social feeds, and mandatory account creation.
-- **Solution & Process**: Crafted an offline-first micro-habit tracker with brutalist visual feedback, GitHub-style consistency heatmaps, and zero telemetry overhead.
-- **Tools**: Flutter, Dart, Android, SQLite.
-- **Result**: Instant launch time (<150ms) with full user privacy and local data ownership.
-- **Repository**: https://github.com/Justrifkyy
+### Shallot Disease Expert System
+- Status: LIVE
+- Problem: Shallot leaf disease symptoms often look alike, making early identification hard for farmers.
+- Role: Fullstack Developer.
+- Process: Forward Chaining matches symptoms to expert rules, then Certainty Factor computes confidence from expert weights and user answers.
+- Tools: Laravel 12, PHP, MySQL, Forward Chaining, Certainty Factor
+- Result: Covers 6 diseases, 13 symptoms, and 107 rules. Farmers can consult without logging in, and admins manage the knowledge base from a panel.
+- Live: https://shallot-expert-system.vercel.app
+- Repository: https://github.com/Justrifkyy/shallotExpert-system
 
-### Project 07: Manga Travel Booking Engine
-- **Category**: Multi-Platform System
-- **Role**: Backend Developer (KKP Internship)
-- **Challenge / Problem**: Travel agency suffered from double-booking risks and slow manual phone reservations during peak holiday seasons.
-- **Solution & Process**: Developed an automated web reservation engine in Laravel and MySQL with dynamic seat layout visualization, automated WhatsApp notifications, and payment invoice tracking.
-- **Tools**: Laravel, PHP, MySQL, Bootstrap, RESTful API.
-- **Result**: Processed reservations with zero double-booking concurrency bugs; reduced booking confirmation time by 80%.
-- **Repository**: https://github.com/Justrifkyy
+### Harum Manis Mango Disease Expert System
+- Status: LIVE
+- Problem: Farmers need a quick way to recognize mango diseases from symptoms visible in the orchard.
+- Role: Fullstack Developer.
+- Process: Users match symptom photos through a guided Q&A. Forward Chaining walks the rules, then Naive Bayes computes the probability of each disease.
+- Tools: Laravel 12, PHP, MySQL, Forward Chaining, Naive Bayes
+- Result: Walks through 85 rules, is open without login, and includes an admin panel for diseases, symptoms, rules, and probabilities.
+- Live: https://mango-disease-diagnosis-system.vercel.app
+- Repository: https://github.com/Justrifkyy/mangoDiseaseDiagnosis-System
 
-### Project 08: SmartGate RFID Parking System
-- **Category**: Multi-Platform System
-- **Role**: Software & Systems Integrator
-- **Challenge / Problem**: Campus/facility gate congestion due to slow manual validation tickets.
-- **Solution & Process**: Integrated serial RFID readers with a Java desktop control server and centralized MySQL database to automate barrier lifting, vehicle logging, and blacklist alerts.
-- **Tools**: Java, MySQL, Linux Shell, Hardware Serial Interface.
-- **Result**: Reduced average gate passage time from 15 seconds to under 1.5 seconds per vehicle.
-- **Repository**: https://github.com/Justrifkyy
+## Awards
+- **Gold Prize & Special Prize** — Seoul International Invention Fair 2024. Candidate College, an AI-based mentoring service for overseas scholarships. Special Prize from the Korea Institute of Patent Information (team of 7).
+- **3rd Place, Business Plan Competition** — IICRO 2024 International Conference. Held with International Islamic University Malaysia (team of 3).
+- **Finalist, KMI Award 2026** — KMI Expo XVII. Digital Business (Early Stage) category, for the Home Workers venture.
+- **Finalist, Business Plan Competition** — Business Fair 2024, Universitas Lampung. For the OrgansLearn product (team of 3).
+- **Honorable Mention, Educational Video** — Public Health Award Competition 2024. Juara Harapan 1 in the Health Education Video category, at the ISMKMI national meeting (team of 4).
+- **Conference Presenter** — The 6th EIConCIT 2024. East Indonesia Conference on Computer and Information Technology, Makassar.
 
-### Project 09: WeatherPulse Hyperlocal
-- **Category**: Web Application
-- **Role**: Frontend Developer
-- **Challenge / Problem**: Heavy, ad-ridden weather websites consume excessive mobile data and deliver confusing meteorological charts.
-- **Solution & Process**: Designed a lightweight, high-contrast dashboard featuring animated precipitation vectors, interactive wind speed gauges, and hourly weather radar tiles.
-- **Tools**: TypeScript, React, Tailwind CSS, OpenWeather API.
-- **Result**: Delivered real-time hyperlocal forecasts in a package under 50KB gzipped.
-- **Repository**: https://github.com/Justrifkyy
+## Publications
+- Event-Driven Architecture for Real-Time Notification Systems in Student Environments: A Performance and Scalability Study Using the WhatsApp API. MATICS (Sinta 3), 18(1), 59–70, 2026. Belluano, P. L. L., Majid, A., Fuad, M. N., & Scania, M. R. S.
+- Stacking Ensemble of Gradient Boosting and Deep Tabular Networks with SHAP-Based Explainability for Static Malware Detection on EMBER 2018. Accepted, Jurnal Ilmiah Kursor, Trunojoyo University. First author (undergraduate thesis)
 
----
+## Software Copyrights
+- SEMPAT — Integrated Student Activity Scheduling and Monitoring System (No. 001032575 • 2025). Registered with Indonesia's Ministry of Law.
+- KananTojeng Songko Guru (No. 000971984 • 2025). One of 6 co-creators.
 
-## 4. Career History & Roles
-1. **Backend Developer — Kuliah Kerja Profesi (KKP) @ Manga Travel** (July 2026 — August 2026)
-   - Built backend API endpoints, database schema migrations, and payment verification webhooks.
-2. **Computer Laboratory Assistant @ Universitas Muslim Indonesia (UMI)** (December 2024 — Present)
-   - Mentoring over 100+ computer science students in data structures, algorithms, object-oriented programming (Java), and Linux operations.
-3. **IT Support & Field Work Intern @ MD Komputer Maros** (2022)
-   - Repaired PC/laptop hardware, performed OS imaging, and configured office LAN infrastructures.
-4. **Programming Lab Assistant & IT Support @ SMK Kebangsaan Indonesia Maros** (2019 — 2022)
-   - Assisted high school programming practicals and maintained institutional computer networks.
-
----
-
-## 5. Contact & Socials
-- **Direct Email**: rifky020504@gmail.com
-- **GitHub**: https://github.com/Justrifkyy
-- **LinkedIn**: https://www.linkedin.com/in/muh-rifky-saputra-scania
-- **Instagram**: https://www.instagram.com/justrifkyy_
-- **Portfolio**: https://justrifkyy.github.io
+## Certifications
+- Junior Web Developer — BNSP / LSP BPPTIK (2025), ID 62010 2513 4 0010952 2025
+- LLM-based Generative AI Development — Dicoding Indonesia (2026), ID L4PQ9OR47PO1
+- Deep Learning Fundamentals — Dicoding Indonesia (2026), ID JLX1VN0LGZ72
+- Getting Started with Python — Dicoding Indonesia (2026), ID JMZVOYQNOXN9
+- Data Science Basics — Dicoding Indonesia (2026), ID JLX1VN0DGZ72
+- Project Management Basics — Dicoding Indonesia (2026), ID EYX4QD19JPDL

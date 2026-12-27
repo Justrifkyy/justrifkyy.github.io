@@ -6,7 +6,6 @@ import { ArrowUpRight, ExternalLink, X, ChevronLeft, ChevronRight } from "lucide
 import { motion, AnimatePresence } from "motion/react";
 import { BrutalistButton } from "../ui/BrutalistButton";
 import { TechIcon } from "../ui/TechIcon";
-import { ProjectItem } from "@/data/portfolio-data";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
 const GithubIcon: React.FC<{ className?: string }> = ({ className = "w-4 h-4" }) => (
@@ -24,7 +23,7 @@ const GithubIcon: React.FC<{ className?: string }> = ({ className = "w-4 h-4" })
   </svg>
 );
 
-type CategoryKey = "web" | "mobile" | "multiplatform";
+type CategoryKey = "web" | "mobile" | "expert";
 
 export const Projects: React.FC = () => {
   const { t, lang } = useLanguage();
@@ -32,17 +31,18 @@ export const Projects: React.FC = () => {
   const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
   const [direction, setDirection] = useState(1);
 
-  const sections: { key: CategoryKey; label: string; count: number }[] = [
-    { key: "web", label: t.projects.categoryLabels.web, count: 3 },
-    { key: "mobile", label: t.projects.categoryLabels.mobile, count: 3 },
-    { key: "multiplatform", label: t.projects.categoryLabels.multiplatform, count: 3 },
-  ];
+  const projects = t.projects.items;
+  const categoryKeys: CategoryKey[] = ["web", "mobile", "expert"];
+  const sections = categoryKeys.map((key) => ({
+    key,
+    label: t.projects.categoryLabels[key],
+    count: projects.filter((p) => p.category === key).length,
+  }));
 
   const totalSections = sections.length;
   const activeSection = sections[currentSectionIndex];
 
-  // Projects strictly filtered by active section (exactly 3 projects per section, total 9)
-  const projects = t.projects.items;
+  // Projects filtered by active section
   const currentProjects = projects.filter((p) => p.category === activeSection.key);
 
   // Selected project for modal
@@ -150,7 +150,7 @@ export const Projects: React.FC = () => {
           })}
         </div>
 
-        {/* Carousel Slide Area: 3 Tilted Cards per Section */}
+        {/* Carousel Slide Area: Tilted Cards per Section */}
         <div className="relative min-h-[700px]">
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
@@ -191,7 +191,7 @@ export const Projects: React.FC = () => {
                             src={project.thumbnail}
                             alt={project.title}
                             fill
-                            className="object-cover grayscale contrast-110 transition-all duration-300 group-hover:grayscale-0 group-hover:scale-105"
+                            className="object-cover object-top transition-all duration-300 group-hover:scale-105"
                             sizes="(max-width: 1024px) 100vw, 600px"
                           />
 
@@ -207,7 +207,7 @@ export const Projects: React.FC = () => {
                       {/* Project Info */}
                       <div className={`lg:col-span-6 flex flex-col items-start ${isEven ? "lg:col-start-1" : ""}`}>
                         <div className="font-mono font-bold text-xs text-ink/70 uppercase mb-2">
-                          #{project.number} • {activeSection.key.toUpperCase()}
+                          #{project.number} • {activeSection.label.split(" / ")[1]}
                         </div>
 
                         <h3 className="font-display font-black uppercase text-2xl md:text-3xl text-ink leading-tight mb-4 group-hover:text-accent-pink transition-colors">
@@ -241,16 +241,30 @@ export const Projects: React.FC = () => {
                           >
                             {t.projects.caseStudyButton}
                           </BrutalistButton>
-                          <BrutalistButton
-                            href={project.caseStudy.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            variant="outline"
-                            size="sm"
-                            icon={<ExternalLink className="w-4 h-4 stroke-[3]" />}
-                          >
-                            {t.projects.demoButton}
-                          </BrutalistButton>
+                          {project.caseStudy.liveUrl && (
+                            <BrutalistButton
+                              href={project.caseStudy.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              variant="outline"
+                              size="sm"
+                              icon={<ExternalLink className="w-4 h-4 stroke-[3]" />}
+                            >
+                              {t.projects.demoButton}
+                            </BrutalistButton>
+                          )}
+                          {project.caseStudy.repoUrl && (
+                            <BrutalistButton
+                              href={project.caseStudy.repoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              variant="outline"
+                              size="sm"
+                              icon={<GithubIcon className="w-4 h-4" />}
+                            >
+                              {t.projects.codeButton}
+                            </BrutalistButton>
+                          )}
                         </div>
 
                       </div>
@@ -267,7 +281,7 @@ export const Projects: React.FC = () => {
         <div className="mt-12 pt-6 border-t-3 border-dashed border-ink/40 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="font-mono text-xs text-ink/70">
             {lang === "id"
-              ? "* Gunakan tombol panah keyboard (← / →) atau tombol di atas untuk melihat 3 bagian proyek lainnya."
+              ? "* Gunakan tombol panah keyboard (← / →) atau tombol di atas untuk melihat kategori proyek lainnya."
               : "* Use keyboard arrow keys (← / →) or controls above to navigate between project categories."}
           </div>
 
@@ -368,6 +382,7 @@ export const Projects: React.FC = () => {
 
             {/* Modal Footer Links */}
             <div className="mt-8 pt-6 border-t-4 border-ink flex flex-wrap gap-4">
+{selectedProject.caseStudy.liveUrl && (
               <BrutalistButton
                 href={selectedProject.caseStudy.liveUrl}
                 target="_blank"
@@ -378,6 +393,8 @@ export const Projects: React.FC = () => {
               >
                 {t.projects.modal.visitLive}
               </BrutalistButton>
+)}
+{selectedProject.caseStudy.repoUrl && (
               <BrutalistButton
                 href={selectedProject.caseStudy.repoUrl}
                 target="_blank"
@@ -388,6 +405,7 @@ export const Projects: React.FC = () => {
               >
                 {t.projects.modal.viewGithub}
               </BrutalistButton>
+)}
             </div>
 
           </div>
