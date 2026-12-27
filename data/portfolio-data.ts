@@ -1,3 +1,5 @@
+import { articles, publicationRecords } from "@/data/publications";
+
 export interface ProjectItem {
   id: string;
   number: string;
@@ -325,7 +327,7 @@ export const portfolioDataId: PortfolioData = {
         href: "#experience"
       },
       {
-        value: 2,
+        value: articles.length,
         suffix: "",
         label: "Publikasi Ilmiah",
         color: "accentBlue",
@@ -792,12 +794,7 @@ export const portfolioDataId: PortfolioData = {
       }
     ],
     publications: [
-      {
-        title: "Event-Driven Architecture for Real-Time Notification Systems in Student Environments: A Performance and Scalability Study Using the WhatsApp API",
-        meta: "MATICS (Sinta 3), 18(1), 59–70, 2026",
-        note: "Belluano, P. L. L., Majid, A., Fuad, M. N., & Scania, M. R. S.",
-        url: "https://doi.org/10.18860/mat.v18i1.37878"
-      },
+      ...publicationRecords("id"),
       {
         title: "Stacking Ensemble of Gradient Boosting and Deep Tabular Networks with SHAP-Based Explainability for Static Malware Detection on EMBER 2018",
         meta: "Diterima, Jurnal Ilmiah Kursor, Universitas Trunojoyo Madura",
@@ -1077,9 +1074,9 @@ export const portfolioDataEn: PortfolioData = {
         href: "#experience"
       },
       {
-        value: 2,
+        value: articles.length,
         suffix: "",
-        label: "Research Papers",
+        label: "Published Papers",
         color: "accentBlue",
         href: "#achievements"
       }
@@ -1544,12 +1541,7 @@ export const portfolioDataEn: PortfolioData = {
       }
     ],
     publications: [
-      {
-        title: "Event-Driven Architecture for Real-Time Notification Systems in Student Environments: A Performance and Scalability Study Using the WhatsApp API",
-        meta: "MATICS (Sinta 3), 18(1), 59–70, 2026",
-        note: "Belluano, P. L. L., Majid, A., Fuad, M. N., & Scania, M. R. S.",
-        url: "https://doi.org/10.18860/mat.v18i1.37878"
-      },
+      ...publicationRecords("en"),
       {
         title: "Stacking Ensemble of Gradient Boosting and Deep Tabular Networks with SHAP-Based Explainability for Static Malware Detection on EMBER 2018",
         meta: "Accepted, Jurnal Ilmiah Kursor, Trunojoyo University",

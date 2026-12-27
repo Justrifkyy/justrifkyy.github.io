@@ -1,9 +1,9 @@
 export type Language = "id" | "en";
 export type PageKey = "home" | "profile" | "projects";
 
-/** Canonical address. Set NEXT_PUBLIC_SITE_URL when moving to a custom domain. */
+/** Canonical address. vercel.json redirects the old vercel.app address here. */
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://justrifkyy-github-io.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://justrifkyy.dev"
 ).replace(/\/+$/, "");
 
 /** Update when the content changes; used by the sitemap and structured data. */

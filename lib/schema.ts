@@ -1,5 +1,6 @@
 import { person, profileContent } from "@/data/profile-data";
 import { getPortfolioData, type ProjectItem } from "@/data/portfolio-data";
+import { articles, type Article } from "@/data/publications";
 import { absoluteUrl, getPath, getProjectPath, lastUpdated, siteUrl, type Language } from "@/lib/site";
 
 const personId = `${siteUrl}/#person`;
@@ -68,10 +69,45 @@ const websiteNode = {
   "@id": websiteId,
   url: absoluteUrl("/"),
   name: person.name,
-  alternateName: ["Rifky", "Justrifkyy"],
+  alternateName: ["Rifky", "Justrifkyy", "justrifkyy.dev"],
   inLanguage: ["id", "en"],
   publisher: { "@id": personId },
 };
+
+function articleNode(article: Article) {
+  const authors: object[] = article.coAuthors.map((name) => ({ "@type": "Person", name }));
+  authors.splice((article.position ?? authors.length + 1) - 1, 0, { "@id": personId });
+
+  return {
+    "@type": "ScholarlyArticle",
+    "@id": article.url,
+    headline: article.title,
+    name: article.title,
+    url: article.url,
+    ...(article.doi
+      ? {
+          sameAs: `https://doi.org/${article.doi}`,
+          identifier: { "@type": "PropertyValue", propertyID: "DOI", value: article.doi },
+        }
+      : {}),
+    datePublished: article.date,
+    pagination: article.pages,
+    author: authors,
+    isPartOf: {
+      "@type": "PublicationIssue",
+      issueNumber: article.issue,
+      isPartOf: {
+        "@type": "PublicationVolume",
+        volumeNumber: article.volume,
+        isPartOf: {
+          "@type": "Periodical",
+          name: article.journal,
+          ...(article.issn ? { issn: article.issn } : {}),
+        },
+      },
+    },
+  };
+}
 
 const breadcrumbNode = (items: { name: string; path: string }[]) => ({
   "@type": "BreadcrumbList",
@@ -103,7 +139,6 @@ export function homeSchema(lang: Language) {
 export function profileSchema(lang: Language) {
   const content = profileContent[lang];
   const url = absoluteUrl(getPath(lang, "profile"));
-  const articles = getPortfolioData(lang).achievements.publications;
 
   return graph(
     personNode(lang),
@@ -129,18 +164,7 @@ export function profileSchema(lang: Language) {
         acceptedAnswer: { "@type": "Answer", text: item.answer },
       })),
     },
-    ...articles
-      .filter((article) => article.url)
-      .map((article) => ({
-        "@type": "ScholarlyArticle",
-        headline: article.title,
-        name: article.title,
-        url: article.url,
-        sameAs: article.url,
-        datePublished: "2026",
-        isPartOf: { "@type": "Periodical", name: "MATICS" },
-        contributor: { "@id": personId },
-      })),
+    ...articles.map(articleNode),
     breadcrumbNode([
       { name: content.ui.home, path: getPath(lang, "home") },
       { name: content.ui.profile, path: getPath(lang, "profile") },

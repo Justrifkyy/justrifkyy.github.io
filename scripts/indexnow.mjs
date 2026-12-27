@@ -1,5 +1,5 @@
 // Tells IndexNow search engines (Bing and others) which pages changed. Run after a deploy.
-const site = (process.env.NEXT_PUBLIC_SITE_URL || "https://justrifkyy-github-io.vercel.app").replace(/\/+$/, "");
+const site = (process.env.NEXT_PUBLIC_SITE_URL || "https://justrifkyy.dev").replace(/\/+$/, "");
 const key = "3bae902b7b8bdfa455d8605f007bc7ef"; // Public by design: it must match public/3bae902b7b8bdfa455d8605f007bc7ef.txt
 
 const sitemap = await fetch(`${site}/sitemap.xml`);

@@ -1,6 +1,6 @@
 # ⚡ Rifky's Portfolio — Neo-Brutalist Web Platform
 
-**Situs: https://justrifkyy-github-io.vercel.app** | [Profil Rifky](https://justrifkyy-github-io.vercel.app/tentang) | [English](https://justrifkyy-github-io.vercel.app/en)
+**Situs: https://justrifkyy.dev** | [Profil Rifky](https://justrifkyy.dev/tentang) | [English](https://justrifkyy.dev/en)
 
 Portofolio resmi **Muhammad Rifky Saputra Scania** (Rifky), full stack developer dari Makassar, Indonesia.
 

@@ -9,7 +9,11 @@ export const person = {
     "Rifky",
     "Muhammad Rifky",
     "Muh Rifky Saputra Scania",
+    "Muhammad Rifky Saputra",
+    "Rifky Saputra Scania",
+    "Rifky Saputra",
     "Rifky Scania",
+    "Saputra Scania",
     "Scania, M. R. S.",
     "Justrifkyy",
   ],
@@ -54,10 +58,10 @@ interface ProfileContent {
 
 export const profileContent: Record<Language, ProfileContent> = {
   id: {
-    homeTitle: "Muhammad Rifky Saputra Scania (Rifky) | Full Stack Developer Makassar",
+    homeTitle: "Rifky (Muhammad Rifky Saputra Scania) | Full Stack Developer",
     homeDescription:
       "Portofolio Rifky, nama lengkap Muhammad Rifky Saputra Scania: full stack developer dari Makassar dan mahasiswa Teknik Informatika UMI. Lihat proyek web, mobile, riset, dan CV.",
-    title: "Siapa Muhammad Rifky Saputra Scania? Profil Rifky",
+    title: "Siapa Rifky? Profil Muhammad Rifky Saputra Scania",
     heading: "Muhammad Rifky Saputra Scania",
     description:
       "Profil Muhammad Rifky Saputra Scania (Rifky), full stack developer dari Makassar: pendidikan, pengalaman, keahlian, proyek, publikasi ilmiah, dan penghargaan.",
@@ -66,13 +70,14 @@ export const profileContent: Record<Language, ProfileContent> = {
     bio: [
       "Rifky mengerjakan aplikasi web dan mobile dari database, REST API, sampai tampilannya, terutama dengan Next.js, Node.js, Laravel, dan Flutter. Tiga aplikasinya antara lain ARJUNA, sistem pemeriksaan sanitasi kapal dan pesawat untuk BBKK Makassar; SEMPAT, sistem jadwal kegiatan mahasiswa; dan portal UKM PERISAI UMI.",
       "Ia memimpin Departemen Riset dan Teknologi UKM PERISAI UMI, menjadi backend developer di Fakultas Ilmu Komputer UMI, dan bertugas sebagai asisten laboratorium komputer. Sebelumnya ia magang sebagai backend developer di Manga Travel.",
-      "Di bidang riset, Rifky ikut menulis artikel tentang event-driven architecture di jurnal MATICS (2026). Tugas akhirnya tentang deteksi malware statis dengan stacking ensemble dan SHAP diterima di Jurnal Ilmiah Kursor, dengan Rifky sebagai penulis pertama.",
+      "Di bidang riset, Rifky ikut menulis enam artikel jurnal yang terbit pada 2024 sampai 2026, dengan topik event-driven architecture, sistem pakar penyakit lepra, media pembelajaran hologram 3D, dan pemberdayaan masyarakat. Tugas akhirnya tentang deteksi malware statis dengan stacking ensemble dan SHAP diterima di Jurnal Ilmiah Kursor, dengan Rifky sebagai penulis pertama.",
       "Bersama timnya, ia meraih Gold Prize dan Special Prize di Seoul International Invention Fair 2024. Ia juga penerima Djarum Beasiswa Plus (Beswan Djarum 41).",
     ],
     factsHeading: "Fakta singkat",
     facts: [
       { label: "Nama lengkap", value: "Muhammad Rifky Saputra Scania" },
       { label: "Panggilan", value: "Rifky" },
+      { label: "Nama lain", value: "Rifky Saputra, Rifky Scania, Saputra Scania; di jurnal ditulis Scania, M. R. S." },
       { label: "Username", value: "Justrifkyy (GitHub), justrifkyy_ (Instagram)" },
       { label: "Profesi", value: "Full stack developer, software engineer" },
       { label: "Domisili", value: "Makassar, Indonesia" },
@@ -83,14 +88,14 @@ export const profileContent: Record<Language, ProfileContent> = {
     faqHeading: "Pertanyaan tentang Rifky",
     faq: [
       {
-        question: "Siapa itu Muhammad Rifky Saputra Scania?",
+        question: "Siapa itu Rifky (Muhammad Rifky Saputra Scania)?",
         answer:
           "Muhammad Rifky Saputra Scania (Rifky) adalah full stack developer dari Makassar dan mahasiswa tingkat akhir Teknik Informatika Universitas Muslim Indonesia. Ia membangun aplikasi web dan mobile serta memimpin Departemen Riset dan Teknologi UKM PERISAI UMI.",
       },
       {
-        question: "Apakah Rifky dan Justrifkyy orang yang sama?",
+        question: "Apakah Rifky Saputra, Rifky Scania, dan Justrifkyy orang yang sama?",
         answer:
-          "Ya. Justrifkyy adalah username GitHub milik Muhammad Rifky Saputra Scania. Di Instagram ia memakai justrifkyy_.",
+          "Ya, di situs ini semuanya merujuk ke Muhammad Rifky Saputra Scania. Saputra Scania adalah bagian belakang namanya, dan di artikel jurnal namanya ditulis Scania, M. R. S. Justrifkyy adalah username GitHub-nya, sedangkan di Instagram ia memakai justrifkyy_.",
       },
       {
         question: "Apa keahlian Rifky?",
@@ -105,7 +110,7 @@ export const profileContent: Record<Language, ProfileContent> = {
       {
         question: "Apa publikasi ilmiah Rifky?",
         answer:
-          "Ia penulis keempat artikel Event-Driven Architecture for Real-Time Notification Systems in Student Environments di MATICS Vol. 18 No. 1 (2026), dan penulis pertama artikel deteksi malware statis pada EMBER 2018 yang diterima di Jurnal Ilmiah Kursor.",
+          "Rifky ikut menulis enam artikel yang sudah terbit di MATICS, Tekinkom, Jurnal Pemberdayaan Masyarakat, dan Jurnal Pengabdian Masyarakat - Teknologi Digital Indonesia (2024 sampai 2026). Sebagai penulis pertama, artikelnya tentang deteksi malware statis pada EMBER 2018 sudah diterima di Jurnal Ilmiah Kursor dan menunggu terbit.",
       },
       {
         question: "Penghargaan apa yang pernah diraih Rifky?",
@@ -135,10 +140,10 @@ export const profileContent: Record<Language, ProfileContent> = {
     },
   },
   en: {
-    homeTitle: "Muhammad Rifky Saputra Scania (Rifky) | Full Stack Developer",
+    homeTitle: "Rifky (Muhammad Rifky Saputra Scania) | Full Stack Developer, Indonesia",
     homeDescription:
       "Portfolio of Rifky, full name Muhammad Rifky Saputra Scania: a full stack developer from Makassar, Indonesia. See web and mobile projects, research, awards, and CV.",
-    title: "Who Is Muhammad Rifky Saputra Scania? Rifky's Profile",
+    title: "Who Is Rifky? Profile of Muhammad Rifky Saputra Scania",
     heading: "Muhammad Rifky Saputra Scania",
     description:
       "Profile of Muhammad Rifky Saputra Scania (Rifky), a full stack developer from Makassar, Indonesia: education, experience, skills, projects, publications, and awards.",
@@ -147,13 +152,14 @@ export const profileContent: Record<Language, ProfileContent> = {
     bio: [
       "Rifky builds web and mobile applications from the database and REST API through to the interface, mostly with Next.js, Node.js, Laravel, and Flutter. Rifky's work includes ARJUNA, a ship and aircraft sanitation inspection system for the Makassar health quarantine office; SEMPAT, a student event scheduling system; and the UKM PERISAI UMI portal.",
       "Rifky leads the Research and Technology Department at UKM PERISAI UMI, works as a backend developer at the UMI Faculty of Computer Science, and serves as a computer laboratory assistant. An earlier role was a backend developer internship at Manga Travel.",
-      "In research, Rifky co-authored an article on event-driven architecture in the MATICS journal (2026). A thesis paper on static malware detection with a stacking ensemble and SHAP, with Rifky as first author, has been accepted by Jurnal Ilmiah Kursor.",
+      "In research, Rifky co-authored six journal articles published from 2024 to 2026, covering event-driven architecture, an expert system for leprosy, 3D hologram learning media, and community empowerment. A thesis paper on static malware detection with a stacking ensemble and SHAP, with Rifky as first author, has been accepted by Jurnal Ilmiah Kursor.",
       "With a team of seven, Rifky won a Gold Prize and a Special Prize at the Seoul International Invention Fair 2024. Rifky is also a Djarum Beasiswa Plus scholarship awardee (Beswan Djarum 41).",
     ],
     factsHeading: "Quick facts",
     facts: [
       { label: "Full name", value: "Muhammad Rifky Saputra Scania" },
       { label: "Goes by", value: "Rifky" },
+      { label: "Also written as", value: "Rifky Saputra, Rifky Scania, Saputra Scania; cited in journals as Scania, M. R. S." },
       { label: "Usernames", value: "Justrifkyy (GitHub), justrifkyy_ (Instagram)" },
       { label: "Occupation", value: "Full stack developer, software engineer" },
       { label: "Location", value: "Makassar, Indonesia" },
@@ -164,14 +170,14 @@ export const profileContent: Record<Language, ProfileContent> = {
     faqHeading: "Questions about Rifky",
     faq: [
       {
-        question: "Who is Muhammad Rifky Saputra Scania?",
+        question: "Who is Rifky (Muhammad Rifky Saputra Scania)?",
         answer:
           "Muhammad Rifky Saputra Scania (Rifky) is a full stack developer from Makassar, Indonesia, and a final-year Informatics Engineering student at Universitas Muslim Indonesia. Rifky builds web and mobile applications and leads the Research and Technology Department at UKM PERISAI UMI.",
       },
       {
-        question: "Are Rifky and Justrifkyy the same person?",
+        question: "Are Rifky Saputra, Rifky Scania, and Justrifkyy the same person?",
         answer:
-          "Yes. Justrifkyy is the GitHub username of Muhammad Rifky Saputra Scania. The Instagram username is justrifkyy_.",
+          "Yes, on this site they all refer to Muhammad Rifky Saputra Scania. Saputra Scania is the last part of the full name, and journal articles cite it as Scania, M. R. S. Justrifkyy is the GitHub username, and the Instagram username is justrifkyy_.",
       },
       {
         question: "What are Rifky's skills?",
@@ -186,7 +192,7 @@ export const profileContent: Record<Language, ProfileContent> = {
       {
         question: "What has Rifky published?",
         answer:
-          "Rifky is the fourth author of Event-Driven Architecture for Real-Time Notification Systems in Student Environments in MATICS Vol. 18 No. 1 (2026), and the first author of a paper on static malware detection on EMBER 2018 accepted by Jurnal Ilmiah Kursor.",
+          "Rifky is a co-author of six articles published in MATICS, Tekinkom, Jurnal Pemberdayaan Masyarakat, and Jurnal Pengabdian Masyarakat - Teknologi Digital Indonesia (2024 to 2026). As first author, Rifky has a paper on static malware detection on EMBER 2018 accepted by Jurnal Ilmiah Kursor and awaiting publication.",
       },
       {
         question: "What awards has Rifky won?",
