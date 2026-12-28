@@ -2,9 +2,15 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/",
       "has": [{ "type": "host", "value": "justrifkyy-github-io.vercel.app" }],
-      "destination": "https://justrifkyy.dev/:path*",
+      "destination": "https://justrifkyy.dev/",
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "has": [{ "type": "host", "value": "justrifkyy-github-io.vercel.app" }],
+      "destination": "https://justrifkyy.dev/:path+",
       "permanent": true
     }
   ]
